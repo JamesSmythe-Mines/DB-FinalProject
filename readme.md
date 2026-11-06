@@ -1,9 +1,11 @@
 # TODO:
-- [ ] Decide on UI framework
-- [ ] Decide on deliverables
+- [ ] Build UI mockup
+- [ ] Research UI libraries
+- [ ] Describe how planned software would meet 4 deliverables
 
 # Deliverables
 1. Data loading: Take a list of top-100 appearances and turn it a songs table and a rankings table?
+	+ Left pane, song list, middle pane, song details, right pane, playlist?
 2. Software: An app that lets you:
 	+ Look at songs and when the charted?
 	+ Build a playlist out of charted songs?
