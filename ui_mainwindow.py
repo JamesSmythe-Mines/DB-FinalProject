@@ -1,0 +1,346 @@
+# -*- coding: utf-8 -*-
+
+################################################################################
+## Form generated from reading UI file 'main_window.ui'
+##
+## Created by: Qt User Interface Compiler version 6.12.0
+##
+## WARNING! All changes made in this file will be lost when recompiling UI file!
+################################################################################
+
+from PySide6.QtCore import (QCoreApplication, QDate, QDateTime, QLocale,
+    QMetaObject, QObject, QPoint, QRect,
+    QSize, QTime, QUrl, Qt)
+from PySide6.QtGui import (QAction, QBrush, QColor, QConicalGradient,
+    QCursor, QFont, QFontDatabase, QGradient,
+    QIcon, QImage, QKeySequence, QLinearGradient,
+    QPainter, QPalette, QPixmap, QRadialGradient,
+    QTransform)
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox,
+    QDateEdit, QHBoxLayout, QHeaderView, QLabel,
+    QLineEdit, QMainWindow, QMenu, QMenuBar,
+    QPushButton, QSizePolicy, QSpacerItem, QSpinBox,
+    QStatusBar, QTabWidget, QTableView, QVBoxLayout,
+    QWidget)
+
+class Ui_MainWindow(object):
+    def setupUi(self, MainWindow):
+        if not MainWindow.objectName():
+            MainWindow.setObjectName(u"MainWindow")
+        MainWindow.resize(1144, 690)
+        self.centralwidget = QWidget(MainWindow)
+        self.centralwidget.setObjectName(u"centralwidget")
+        self.horizontalLayout_10 = QHBoxLayout(self.centralwidget)
+        self.horizontalLayout_10.setObjectName(u"horizontalLayout_10")
+        self.sort_filter_panel = QVBoxLayout()
+        self.sort_filter_panel.setObjectName(u"sort_filter_panel")
+        self.sort_tabs = QTabWidget(self.centralwidget)
+        self.sort_tabs.setObjectName(u"sort_tabs")
+        sizePolicy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.sort_tabs.sizePolicy().hasHeightForWidth())
+        self.sort_tabs.setSizePolicy(sizePolicy)
+        self.sort_tabs.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+        self.sort_tabs.setTabPosition(QTabWidget.TabPosition.North)
+        self.tab_search = QWidget()
+        self.tab_search.setObjectName(u"tab_search")
+        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
+        sizePolicy1.setHorizontalStretch(0)
+        sizePolicy1.setVerticalStretch(0)
+        sizePolicy1.setHeightForWidth(self.tab_search.sizePolicy().hasHeightForWidth())
+        self.tab_search.setSizePolicy(sizePolicy1)
+        self.verticalLayout_5 = QVBoxLayout(self.tab_search)
+        self.verticalLayout_5.setObjectName(u"verticalLayout_5")
+        self.label_sortby = QLabel(self.tab_search)
+        self.label_sortby.setObjectName(u"label_sortby")
+
+        self.verticalLayout_5.addWidget(self.label_sortby)
+
+        self.horiz_sort = QHBoxLayout()
+        self.horiz_sort.setObjectName(u"horiz_sort")
+        self.select_sort_mode = QComboBox(self.tab_search)
+        self.select_sort_mode.setObjectName(u"select_sort_mode")
+        sizePolicy2 = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+        sizePolicy2.setHorizontalStretch(0)
+        sizePolicy2.setVerticalStretch(0)
+        sizePolicy2.setHeightForWidth(self.select_sort_mode.sizePolicy().hasHeightForWidth())
+        self.select_sort_mode.setSizePolicy(sizePolicy2)
+
+        self.horiz_sort.addWidget(self.select_sort_mode)
+
+        self.select_sort_order = QComboBox(self.tab_search)
+        self.select_sort_order.addItem("")
+        self.select_sort_order.addItem("")
+        self.select_sort_order.setObjectName(u"select_sort_order")
+        sizePolicy3 = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+        sizePolicy3.setHorizontalStretch(0)
+        sizePolicy3.setVerticalStretch(0)
+        sizePolicy3.setHeightForWidth(self.select_sort_order.sizePolicy().hasHeightForWidth())
+        self.select_sort_order.setSizePolicy(sizePolicy3)
+        self.select_sort_order.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+
+        self.horiz_sort.addWidget(self.select_sort_order)
+
+
+        self.verticalLayout_5.addLayout(self.horiz_sort)
+
+        self.label_filter = QLabel(self.tab_search)
+        self.label_filter.setObjectName(u"label_filter")
+
+        self.verticalLayout_5.addWidget(self.label_filter)
+
+        self.horiz_filter = QHBoxLayout()
+        self.horiz_filter.setObjectName(u"horiz_filter")
+        self.date_filter_start = QDateEdit(self.tab_search)
+        self.date_filter_start.setObjectName(u"date_filter_start")
+        self.date_filter_start.setDate(QDate(1959, 1, 1))
+
+        self.horiz_filter.addWidget(self.date_filter_start)
+
+        self.label_filter_range = QLabel(self.tab_search)
+        self.label_filter_range.setObjectName(u"label_filter_range")
+        sizePolicy4 = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+        sizePolicy4.setHorizontalStretch(0)
+        sizePolicy4.setVerticalStretch(0)
+        sizePolicy4.setHeightForWidth(self.label_filter_range.sizePolicy().hasHeightForWidth())
+        self.label_filter_range.setSizePolicy(sizePolicy4)
+
+        self.horiz_filter.addWidget(self.label_filter_range)
+
+        self.date_filter_end = QDateEdit(self.tab_search)
+        self.date_filter_end.setObjectName(u"date_filter_end")
+        self.date_filter_end.setDate(QDate(2026, 1, 1))
+
+        self.horiz_filter.addWidget(self.date_filter_end)
+
+        self.select_filter_top = QComboBox(self.tab_search)
+        self.select_filter_top.setObjectName(u"select_filter_top")
+
+        self.horiz_filter.addWidget(self.select_filter_top)
+
+
+        self.verticalLayout_5.addLayout(self.horiz_filter)
+
+        self.label_search = QLabel(self.tab_search)
+        self.label_search.setObjectName(u"label_search")
+
+        self.verticalLayout_5.addWidget(self.label_search)
+
+        self.horiz_artist = QHBoxLayout()
+        self.horiz_artist.setObjectName(u"horiz_artist")
+        self.label_artist = QLabel(self.tab_search)
+        self.label_artist.setObjectName(u"label_artist")
+
+        self.horiz_artist.addWidget(self.label_artist)
+
+        self.text_artist = QLineEdit(self.tab_search)
+        self.text_artist.setObjectName(u"text_artist")
+
+        self.horiz_artist.addWidget(self.text_artist)
+
+        self.check_artist_feat = QCheckBox(self.tab_search)
+        self.check_artist_feat.setObjectName(u"check_artist_feat")
+
+        self.horiz_artist.addWidget(self.check_artist_feat)
+
+
+        self.verticalLayout_5.addLayout(self.horiz_artist)
+
+        self.horiz_title = QHBoxLayout()
+        self.horiz_title.setObjectName(u"horiz_title")
+        self.label_title = QLabel(self.tab_search)
+        self.label_title.setObjectName(u"label_title")
+
+        self.horiz_title.addWidget(self.label_title)
+
+        self.text_title = QLineEdit(self.tab_search)
+        self.text_title.setObjectName(u"text_title")
+
+        self.horiz_title.addWidget(self.text_title)
+
+
+        self.verticalLayout_5.addLayout(self.horiz_title)
+
+        self.sort_tabs.addTab(self.tab_search, "")
+        self.tab_nhit = QWidget()
+        self.tab_nhit.setObjectName(u"tab_nhit")
+        sizePolicy1.setHeightForWidth(self.tab_nhit.sizePolicy().hasHeightForWidth())
+        self.tab_nhit.setSizePolicy(sizePolicy1)
+        self.horizontalLayout = QHBoxLayout(self.tab_nhit)
+        self.horizontalLayout.setObjectName(u"horizontalLayout")
+        self.label_nhit = QLabel(self.tab_nhit)
+        self.label_nhit.setObjectName(u"label_nhit")
+        sizePolicy5 = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
+        sizePolicy5.setHorizontalStretch(0)
+        sizePolicy5.setVerticalStretch(0)
+        sizePolicy5.setHeightForWidth(self.label_nhit.sizePolicy().hasHeightForWidth())
+        self.label_nhit.setSizePolicy(sizePolicy5)
+
+        self.horizontalLayout.addWidget(self.label_nhit)
+
+        self.select_nhit = QSpinBox(self.tab_nhit)
+        self.select_nhit.setObjectName(u"select_nhit")
+        sizePolicy6 = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
+        sizePolicy6.setHorizontalStretch(0)
+        sizePolicy6.setVerticalStretch(0)
+        sizePolicy6.setHeightForWidth(self.select_nhit.sizePolicy().hasHeightForWidth())
+        self.select_nhit.setSizePolicy(sizePolicy6)
+
+        self.horizontalLayout.addWidget(self.select_nhit)
+
+        self.sort_tabs.addTab(self.tab_nhit, "")
+        self.tab_otd = QWidget()
+        self.tab_otd.setObjectName(u"tab_otd")
+        sizePolicy1.setHeightForWidth(self.tab_otd.sizePolicy().hasHeightForWidth())
+        self.tab_otd.setSizePolicy(sizePolicy1)
+        self.horizontalLayout_6 = QHBoxLayout(self.tab_otd)
+        self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
+        self.label_otd = QLabel(self.tab_otd)
+        self.label_otd.setObjectName(u"label_otd")
+        sizePolicy4.setHeightForWidth(self.label_otd.sizePolicy().hasHeightForWidth())
+        self.label_otd.setSizePolicy(sizePolicy4)
+
+        self.horizontalLayout_6.addWidget(self.label_otd)
+
+        self.select_otd = QComboBox(self.tab_otd)
+        self.select_otd.setObjectName(u"select_otd")
+
+        self.horizontalLayout_6.addWidget(self.select_otd)
+
+        self.sort_tabs.addTab(self.tab_otd, "")
+
+        self.sort_filter_panel.addWidget(self.sort_tabs)
+
+        self.filter_table = QTableView(self.centralwidget)
+        self.filter_table.setObjectName(u"filter_table")
+        sizePolicy7 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        sizePolicy7.setHorizontalStretch(0)
+        sizePolicy7.setVerticalStretch(0)
+        sizePolicy7.setHeightForWidth(self.filter_table.sizePolicy().hasHeightForWidth())
+        self.filter_table.setSizePolicy(sizePolicy7)
+        self.filter_table.setAlternatingRowColors(True)
+        self.filter_table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.filter_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.filter_table.setShowGrid(False)
+        self.filter_table.setGridStyle(Qt.PenStyle.NoPen)
+
+        self.sort_filter_panel.addWidget(self.filter_table)
+
+
+        self.horizontalLayout_10.addLayout(self.sort_filter_panel)
+
+        self.main_panel = QVBoxLayout()
+        self.main_panel.setObjectName(u"main_panel")
+        self.horiz_main_title = QHBoxLayout()
+        self.horiz_main_title.setObjectName(u"horiz_main_title")
+        self.label_title_main = QLabel(self.centralwidget)
+        self.label_title_main.setObjectName(u"label_title_main")
+
+        self.horiz_main_title.addWidget(self.label_title_main)
+
+        self.horizontalSpacer_2 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.horiz_main_title.addItem(self.horizontalSpacer_2)
+
+        self.add_to_playlist = QPushButton(self.centralwidget)
+        self.add_to_playlist.setObjectName(u"add_to_playlist")
+
+        self.horiz_main_title.addWidget(self.add_to_playlist)
+
+
+        self.main_panel.addLayout(self.horiz_main_title)
+
+        self.horiz_main_artist = QHBoxLayout()
+        self.horiz_main_artist.setObjectName(u"horiz_main_artist")
+        self.label_artist_main = QLabel(self.centralwidget)
+        self.label_artist_main.setObjectName(u"label_artist_main")
+        sizePolicy4.setHeightForWidth(self.label_artist_main.sizePolicy().hasHeightForWidth())
+        self.label_artist_main.setSizePolicy(sizePolicy4)
+
+        self.horiz_main_artist.addWidget(self.label_artist_main)
+
+        self.horizontalSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.horiz_main_artist.addItem(self.horizontalSpacer)
+
+
+        self.main_panel.addLayout(self.horiz_main_artist)
+
+        self.main_table = QTableView(self.centralwidget)
+        self.main_table.setObjectName(u"main_table")
+
+        self.main_panel.addWidget(self.main_table)
+
+
+        self.horizontalLayout_10.addLayout(self.main_panel)
+
+        self.playlist_panel = QVBoxLayout()
+        self.playlist_panel.setObjectName(u"playlist_panel")
+        self.playlist_table = QTableView(self.centralwidget)
+        self.playlist_table.setObjectName(u"playlist_table")
+
+        self.playlist_panel.addWidget(self.playlist_table)
+
+
+        self.horizontalLayout_10.addLayout(self.playlist_panel)
+
+        MainWindow.setCentralWidget(self.centralwidget)
+        self.menubar = QMenuBar(MainWindow)
+        self.menubar.setObjectName(u"menubar")
+        self.menubar.setGeometry(QRect(0, 0, 1144, 22))
+        self.menuPage_1 = QMenu(self.menubar)
+        self.menuPage_1.setObjectName(u"menuPage_1")
+        MainWindow.setMenuBar(self.menubar)
+        self.statusbar = QStatusBar(MainWindow)
+        self.statusbar.setObjectName(u"statusbar")
+        MainWindow.setStatusBar(self.statusbar)
+        QWidget.setTabOrder(self.sort_tabs, self.select_sort_mode)
+        QWidget.setTabOrder(self.select_sort_mode, self.select_sort_order)
+        QWidget.setTabOrder(self.select_sort_order, self.date_filter_start)
+        QWidget.setTabOrder(self.date_filter_start, self.date_filter_end)
+        QWidget.setTabOrder(self.date_filter_end, self.select_filter_top)
+        QWidget.setTabOrder(self.select_filter_top, self.text_artist)
+        QWidget.setTabOrder(self.text_artist, self.check_artist_feat)
+        QWidget.setTabOrder(self.check_artist_feat, self.text_title)
+        QWidget.setTabOrder(self.text_title, self.filter_table)
+        QWidget.setTabOrder(self.filter_table, self.main_table)
+        QWidget.setTabOrder(self.main_table, self.add_to_playlist)
+
+        self.menubar.addAction(self.menuPage_1.menuAction())
+
+        self.retranslateUi(MainWindow)
+
+        self.sort_tabs.setCurrentIndex(0)
+        self.select_sort_order.setCurrentIndex(0)
+
+
+        QMetaObject.connectSlotsByName(MainWindow)
+    # setupUi
+
+    def retranslateUi(self, MainWindow):
+        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
+        self.label_sortby.setText(QCoreApplication.translate("MainWindow", u"Sort by", None))
+        self.select_sort_order.setItemText(0, QCoreApplication.translate("MainWindow", u"Increasing", None))
+        self.select_sort_order.setItemText(1, QCoreApplication.translate("MainWindow", u"Decreasing", None))
+
+        self.select_sort_order.setCurrentText(QCoreApplication.translate("MainWindow", u"Increasing", None))
+        self.label_filter.setText(QCoreApplication.translate("MainWindow", u"Filter", None))
+        self.date_filter_start.setDisplayFormat(QCoreApplication.translate("MainWindow", u"M/d/yyyy", None))
+        self.label_filter_range.setText(QCoreApplication.translate("MainWindow", u" - ", None))
+        self.date_filter_end.setDisplayFormat(QCoreApplication.translate("MainWindow", u"M/d/yyyy", None))
+        self.label_search.setText(QCoreApplication.translate("MainWindow", u"Search", None))
+        self.label_artist.setText(QCoreApplication.translate("MainWindow", u"Artists", None))
+        self.check_artist_feat.setText(QCoreApplication.translate("MainWindow", u"Features", None))
+        self.label_title.setText(QCoreApplication.translate("MainWindow", u"Song Title", None))
+        self.sort_tabs.setTabText(self.sort_tabs.indexOf(self.tab_search), QCoreApplication.translate("MainWindow", u"Search and Sort", None))
+        self.label_nhit.setText(QCoreApplication.translate("MainWindow", u"N=", None))
+        self.sort_tabs.setTabText(self.sort_tabs.indexOf(self.tab_nhit), QCoreApplication.translate("MainWindow", u"N-hit-wonder", None))
+        self.label_otd.setText(QCoreApplication.translate("MainWindow", u"Years ago:", None))
+        self.sort_tabs.setTabText(self.sort_tabs.indexOf(self.tab_otd), QCoreApplication.translate("MainWindow", u"On This Day", None))
+        self.label_title_main.setText(QCoreApplication.translate("MainWindow", u"Title: SONG_TITLE", None))
+        self.add_to_playlist.setText(QCoreApplication.translate("MainWindow", u"Add to playlist", None))
+        self.label_artist_main.setText(QCoreApplication.translate("MainWindow", u"By: ARTIST [, featuring X, Y, and Z]", None))
+        self.menuPage_1.setTitle(QCoreApplication.translate("MainWindow", u"File", None))
+    # retranslateUi
+
