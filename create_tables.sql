@@ -24,7 +24,7 @@ CREATE TABLE ranking (
     rank INTEGER NOT NULL,
     song_id INTEGER NOT NULL,
     FOREIGN KEY(song_id) REFERENCES song(song_id),
-    PRIMARY KEY(date, rank)
+    PRIMARY KEY(date, rank, song_id)
 );
 
 CREATE TABLE features (

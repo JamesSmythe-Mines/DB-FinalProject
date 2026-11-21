@@ -1,4 +1,4 @@
-run: ui loading
+run: ui load
 	QT_SCALE_FACTOR=2 python main.py
 
 ui:
@@ -7,5 +7,5 @@ ui:
 music.sqlite:
 	sqlite3 music.sqlite < create_tables.sql
 
-loading: music.sqlite
+load: music.sqlite
 	sqlite3 music.sqlite < data_loading.sql

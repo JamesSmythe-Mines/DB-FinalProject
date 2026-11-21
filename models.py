@@ -55,3 +55,5 @@ class SortType(Enum):
     YEARS_CHARTED = 3
     ARTIST = 4
     TITLE = 5
+    TOP_CHARTED = 6
+    POINTS = 7 # sum(100 - chart) for chart in charts?
