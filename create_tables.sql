@@ -20,11 +20,11 @@ CREATE TABLE song (
 );
 
 CREATE TABLE ranking (
-    date TEXT NOT NULL,
+    week TEXT NOT NULL,
     rank INTEGER NOT NULL,
     song_id INTEGER NOT NULL,
     FOREIGN KEY(song_id) REFERENCES song(song_id),
-    PRIMARY KEY(date, rank, song_id)
+    PRIMARY KEY(week, rank, song_id)
 );
 
 CREATE TABLE features (
