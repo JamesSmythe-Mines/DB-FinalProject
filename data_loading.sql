@@ -154,3 +154,11 @@ SELECT DISTINCT artist_id, song_id from with_song_ids JOIN artist ON featuring =
 
 INSERT INTO ranking(week, rank, song_id)
 SELECT DISTINCT week, rank, song_id from with_song_ids;
+
+
+DROP TABLE raw;
+DROP TABLE raw_incr;
+DROP TABLE artist_split;
+DROP TABLE with_artist_ids;
+DROP TABLE with_song_ids;
+DROP TABLE delimiters;

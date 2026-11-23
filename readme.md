@@ -5,7 +5,7 @@
 - [ ] Write the main filter query (J)
 - [ ] Add SortType parameter to other filter functions (J)
 - [ ] More data cleaning (C)
-- [ ] Drop intermediate tables from data loading (J)
+- [X] Drop intermediate tables from data loading (J)
 - [ ] Table Displays (J)
 
 ## By Wednesday
