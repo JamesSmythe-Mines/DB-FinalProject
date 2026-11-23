@@ -2,3 +2,7 @@
 /__pycache__
 music.sqlite
 test.*sql*
+
+#mac stuff
+venv/
+.DS_Store
