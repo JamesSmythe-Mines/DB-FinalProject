@@ -53,12 +53,21 @@ CREATE TABLE IF NOT EXISTS delimiters (
     delim TEXT
 );
 DELETE FROM delimiters;
-INSERT INTO delimiters VALUES (", "), (" & "), (" X "), (" feat. "), (" with "), (" feat "), (" ft. "), (" featuring "), (" vs. ");
+INSERT INTO delimiters VALUES (", "), (" & "), (" + "), (" x "), (" feat. "), (" with "), (" feat "), (" ft. "), (" featuring "), (" vs. ");
 
 -- TODO:
 -- A (featuring B)
+--      To fix: strip out parenthesis that match this case up front
 -- A and B
--- A & B
+-- & is dangerous: Simon & Garfunkel shouldn't be split up
+-- X is dangerous: `Lil Nas X & Jack Harlow` becomes 'Lil Nas' and '& Jack Harlow'
+--      To fix: replace Nas X with Nas-X, then swap back after
+-- Case insensitivity like '$uicideBoy$' and '$uicideboy$'
+-- are 'N Sync and *NSYNC different?
+-- Some names, after filtering, start with spaces.
+
+-- Errors:
+-- 2Pac + Outlawz
 
 CREATE TABLE artist_split AS
 WITH RECURSIVE recurse (id, week, rank, title, artist, featuring, remaining) AS (
@@ -139,9 +148,9 @@ ALTER TABLE with_song_ids DROP COLUMN title;
 ALTER TABLE with_song_ids DROP COLUMN artist_id;
 
 INSERT INTO features(artist_id, song_id)
-SELECT DISTINCT featuring AS artist_id, song_id from with_song_ids;
+SELECT DISTINCT artist_id, song_id from with_song_ids JOIN artist ON featuring = name;
 
-ALTER TABLE with_song_ids DROP COLUMN featuring;
+--ALTER TABLE with_song_ids DROP COLUMN featuring;
 
 INSERT INTO ranking(week, rank, song_id)
 SELECT DISTINCT week, rank, song_id from with_song_ids;

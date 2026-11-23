@@ -9,7 +9,7 @@ DROP TABLE IF EXISTS playlist;
 
 CREATE TABLE artist (
     artist_id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL
+    name TEXT NOT NULL UNIQUE
 );
 
 CREATE TABLE song (

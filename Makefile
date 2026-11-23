@@ -8,5 +8,6 @@ music.sqlite:
 	sqlite3 music.sqlite < create_tables.sql
 	sqlite3 music.sqlite < data_loading.sql
 
-load: music.sqlite
+load:
+	sqlite3 music.sqlite < create_tables.sql
 	sqlite3 music.sqlite < data_loading.sql
