@@ -42,114 +42,9 @@
           </sizepolicy>
          </property>
          <attribute name="title">
-          <string>Search and Sort</string>
+          <string>Search</string>
          </attribute>
          <layout class="QVBoxLayout" name="verticalLayout_5">
-          <item>
-           <widget class="QLabel" name="label_sortby">
-            <property name="text">
-             <string>Sort by</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horiz_sort">
-            <item>
-             <widget class="QComboBox" name="select_sort_mode">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QComboBox" name="select_sort_order">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="currentText">
-               <string>Increasing</string>
-              </property>
-              <property name="currentIndex">
-               <number>0</number>
-              </property>
-              <property name="sizeAdjustPolicy">
-               <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
-              </property>
-              <item>
-               <property name="text">
-                <string>Increasing</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Decreasing</string>
-               </property>
-              </item>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <widget class="QLabel" name="label_filter">
-            <property name="text">
-             <string>Filter</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horiz_filter">
-            <item>
-             <widget class="QDateEdit" name="date_filter_start">
-              <property name="displayFormat">
-               <string>M/d/yyyy</string>
-              </property>
-              <property name="date">
-               <date>
-                <year>1959</year>
-                <month>1</month>
-                <day>1</day>
-               </date>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="label_filter_range">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="text">
-               <string> - </string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QDateEdit" name="date_filter_end">
-              <property name="displayFormat">
-               <string>M/d/yyyy</string>
-              </property>
-              <property name="date">
-               <date>
-                <year>2026</year>
-                <month>1</month>
-                <day>1</day>
-               </date>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QComboBox" name="select_filter_top"/>
-            </item>
-           </layout>
-          </item>
           <item>
            <widget class="QLabel" name="label_search">
             <property name="text">
@@ -262,6 +157,107 @@
        </widget>
       </item>
       <item>
+       <widget class="QGroupBox" name="group_filter">
+        <property name="title">
+         <string>Filter</string>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <item>
+          <widget class="QDateEdit" name="date_filter_start">
+           <property name="displayFormat">
+            <string>M/d/yyyy</string>
+           </property>
+           <property name="date">
+            <date>
+             <year>1959</year>
+             <month>1</month>
+             <day>1</day>
+            </date>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_filter_range">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string> - </string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDateEdit" name="date_filter_end">
+           <property name="displayFormat">
+            <string>M/d/yyyy</string>
+           </property>
+           <property name="date">
+            <date>
+             <year>2026</year>
+             <month>1</month>
+             <day>1</day>
+            </date>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="select_filter_top"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="group_sort">
+        <property name="title">
+         <string>Sort by</string>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayout_3">
+         <item>
+          <widget class="QComboBox" name="select_sort_mode">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="select_sort_order">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="currentText">
+            <string>Increasing</string>
+           </property>
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <property name="sizeAdjustPolicy">
+            <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
+           </property>
+           <item>
+            <property name="text">
+             <string>Increasing</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Decreasing</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
        <widget class="QTableView" name="filter_table">
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
@@ -371,7 +367,7 @@
      <x>0</x>
      <y>0</y>
      <width>1144</width>
-     <height>22</height>
+     <height>30</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuPage_1">
@@ -385,11 +381,6 @@
  </widget>
  <tabstops>
   <tabstop>sort_tabs</tabstop>
-  <tabstop>select_sort_mode</tabstop>
-  <tabstop>select_sort_order</tabstop>
-  <tabstop>date_filter_start</tabstop>
-  <tabstop>date_filter_end</tabstop>
-  <tabstop>select_filter_top</tabstop>
   <tabstop>text_artist</tabstop>
   <tabstop>check_artist_feat</tabstop>
   <tabstop>text_title</tabstop>
