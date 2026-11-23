@@ -57,6 +57,8 @@ INSERT INTO delimiters VALUES (", "), (" & "), (" X "), (" feat. "), (" with "),
 
 -- TODO:
 -- A (featuring B)
+-- A and B
+-- A & B
 
 CREATE TABLE artist_split AS
 WITH RECURSIVE recurse (id, week, rank, title, artist, featuring, remaining) AS (
