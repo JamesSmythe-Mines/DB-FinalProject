@@ -51,9 +51,9 @@ class DetailedSong(Song):
 
 class SortType(Enum):
     CHARTS = 1
-    CHARTS_IN_A_ROW = 2
+    # CHARTS_IN_A_ROW = 2
     YEARS_CHARTED = 3
     ARTIST = 4
     TITLE = 5
     TOP_CHARTED = 6
-    POINTS = 7 # sum(100 - chart) for chart in charts?
+    POINTS = 7

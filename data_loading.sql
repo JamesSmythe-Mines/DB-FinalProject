@@ -176,3 +176,18 @@ DROP TABLE artist_split;
 DROP TABLE with_artist_ids;
 DROP TABLE with_song_ids;
 DROP TABLE delimiters;
+
+DROP VIEW IF EXISTS song_sort;
+
+CREATE VIEW song_sort AS
+SELECT
+    song.song_id,
+    song.title,
+    song.artist_id,
+    COUNT(*) AS num_charts,
+    COUNT(DISTINCT strftime('%Y', ranking.week)) AS years_charted,
+    MIN(rank) AS top_charted_pos,
+    SUM(100-rank) AS points
+FROM song
+JOIN ranking ON song.song_id = ranking.song_id
+GROUP BY song.song_id;
