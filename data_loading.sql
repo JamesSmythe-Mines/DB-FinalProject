@@ -148,7 +148,7 @@ ALTER TABLE with_song_ids DROP COLUMN title;
 ALTER TABLE with_song_ids DROP COLUMN artist_id;
 
 INSERT INTO features(artist_id, song_id)
-SELECT DISTINCT artist_id, song_id from with_song_ids JOIN artist ON featuring = name;
+SELECT DISTINCT artist.artist_id as artist_id, song_id from with_song_ids JOIN artist ON featuring = name;
 
 ALTER TABLE with_song_ids DROP COLUMN featuring;
 
@@ -209,9 +209,9 @@ SELECT
     song.artist_id,
     COUNT(*) AS num_charts,
     MAX(tally_count)+1 as most_charts_in_a_row,
-    COUNT(DISTINCT strftime('%Y', ranking.week)) AS years_charted,
+    COUNT(DISTINCT strftime('%Y', tally.week)) AS years_charted,
     MIN(rank) AS top_charted_pos,
     SUM(100-rank) AS points
 FROM song
-JOIN ranking ON song.song_id = ranking.song_id
+JOIN tally ON song.song_id = tally.song_id
 GROUP BY song.song_id;

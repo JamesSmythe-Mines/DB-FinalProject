@@ -3,11 +3,10 @@ from enum import Enum
 
 
 class Song:
-    def __init__(self, id: int, artist: str, title: str, features: list[str], metric: int | None):
+    def __init__(self, id: int, artist: str, title: str, metric: int | None):
         self.id = id
         self.artist = artist
         self.title = title
-        self.features = features
         # The sorting metric
         # This is a number who's meaning depends on the SortType that it was yeilded from
         # i.e. If you search by CHARTS_IN_A_ROW, this number will be the number of charts in a row
@@ -22,10 +21,9 @@ class PlaylistSong(Song):
         id: int,
         artist: str,
         title: str,
-        features: list[str],
         metric: int | None,
     ):
-        super().__init__(id, artist, title, features, metric)
+        super().__init__(id, artist, title, metric)
         self.playlistSeq = playlistSeq
 
 
@@ -45,8 +43,9 @@ class DetailedSong(Song):
         features: list[str],
         metric: int | None,
     ):
-        super().__init__(id, artist, title, features, metric)
+        super().__init__(id, artist, title, metric)
         self.charts = charts
+        self.features = features
 
 
 class SortType(Enum):
