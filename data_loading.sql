@@ -180,11 +180,35 @@ DROP TABLE delimiters;
 DROP VIEW IF EXISTS song_sort;
 
 CREATE VIEW song_sort AS
+-- Referenced https://stackoverflow.com/a/36927721
+WITH tally AS (
+    WITH grp AS (
+        WITH sequence AS (
+            SELECT
+                *,
+                -- LAG(week) OVER(PARTITION BY song_id ORDER BY week) AS my_last_week
+                -- (MAX(week) FROM ranking as r WHERE r.week < ranking.week) AS global_last_week
+                CASE WHEN LAG(week) OVER(PARTITION BY song_id ORDER BY week) = (SELECT MAX(week) FROM ranking as r WHERE r.week < ranking.week) THEN 1 ELSE 0 END AS in_sequence
+            FROM ranking
+        )
+        SELECT
+            *,
+            -- ROW_NUMBER() OVER (PARTITION BY song_id ORDER BY week) AS seq,
+            -- ROW_NUMBER() OVER (PARTITION BY song_id, in_sequence ORDER BY week) AS seq_part,
+            ROW_NUMBER() OVER (PARTITION BY song_id ORDER BY week) - ROW_NUMBER() OVER (PARTITION BY song_id, in_sequence ORDER BY week) AS grp_id
+        FROM sequence
+    )
+    SELECT
+        *,
+        SUM(in_sequence) OVER (PARTITION BY grp_id, song_id) as tally_count
+    FROM grp
+)
 SELECT
     song.song_id,
     song.title,
     song.artist_id,
     COUNT(*) AS num_charts,
+    MAX(tally_count)+1 as most_charts_in_a_row,
     COUNT(DISTINCT strftime('%Y', ranking.week)) AS years_charted,
     MIN(rank) AS top_charted_pos,
     SUM(100-rank) AS points

@@ -51,7 +51,7 @@ class DetailedSong(Song):
 
 class SortType(Enum):
     CHARTS = 1
-    # CHARTS_IN_A_ROW = 2
+    MOST_CHARTS_IN_A_ROW = 2
     YEARS_CHARTED = 3
     ARTIST = 4
     TITLE = 5
