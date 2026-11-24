@@ -150,10 +150,24 @@ ALTER TABLE with_song_ids DROP COLUMN artist_id;
 INSERT INTO features(artist_id, song_id)
 SELECT DISTINCT artist_id, song_id from with_song_ids JOIN artist ON featuring = name;
 
---ALTER TABLE with_song_ids DROP COLUMN featuring;
+ALTER TABLE with_song_ids DROP COLUMN featuring;
+
+ALTER TABLE with_song_ids ADD COLUMN day TEXT;
+ALTER TABLE with_song_ids ADD COLUMN month TEXT;
+ALTER TABLE with_song_ids ADD COLUMN year TEXT;
+ALTER TABLE with_song_ids ADD COLUMN date TEXT;
+
+UPDATE with_song_ids SET year = substr(week, length(week)-3);
+UPDATE with_song_ids SET month = substr(week, 0, instr(week, '/'));
+UPDATE with_song_ids SET day = substr(week, length(month)+2, instr(substr(week, length(month)+2), '/')-1);
+
+UPDATE with_song_ids SET date = year || '-' ||
+	CASE WHEN length(month) = 1 THEN '0'||month ELSE month END
+	|| '-' ||
+	CASE WHEN length(day) = 1 THEN '0'||day ELSE day END;
 
 INSERT INTO ranking(week, rank, song_id)
-SELECT DISTINCT week, rank, song_id from with_song_ids;
+SELECT DISTINCT date as week, rank, song_id from with_song_ids;
 
 
 DROP TABLE raw;
