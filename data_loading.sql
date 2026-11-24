@@ -64,7 +64,7 @@ INSERT INTO delimiters VALUES (", "), (" & "), (" + "), (" x "), (" feat. "), ("
 --      To fix: replace Nas X with Nas-X, then swap back after
 -- Case insensitivity like '$uicideBoy$' and '$uicideboy$'
 -- are 'N Sync and *NSYNC different?
--- Some names, after filtering, start with spaces.
+-- Some names, after filtering, start with spaces. Should strip whitespace on starts & ends
 
 -- Errors:
 -- 2Pac + Outlawz

@@ -1,16 +1,18 @@
 # TODO:
 ## By Mondey
-- [ ] Interface library SQL (C)
-- [ ] Filter panel locationm (C)
-- [ ] Write the main filter query (J)
-- [ ] Add SortType parameter to other filter functions (J)
+- [X] Interface library SQL (C)
+- [ ] Filter panel location (C)
+- [X] Write the main filter query (J)
+- [X] Add SortType parameter to other filter functions (J)
 - [ ] More data cleaning (C)
 - [X] Drop intermediate tables from data loading (J)
 - [ ] Table Displays (J)
+- [ ] Tie UI into backend
+- [X] Sort Queries (J)
 
 ## By Wednesday
 - [ ] Write-up (B)
-- [ ] Rest of the filter queries (J)
+- [X] Rest of the filter queries (J)
 
 # Dataset Source
 https://raw.githubusercontent.com/utdata/rwd-billboard-data/refs/heads/main/data-out/hot100_assignment.csv

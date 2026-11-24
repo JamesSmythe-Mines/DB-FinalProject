@@ -26,12 +26,16 @@ def filter_search(
     raise NotImplementedError()
 
 
-def n_hit_wonders(n: int) -> list[Song]:
+def n_hit_wonders(n: int,
+    sortType: SortType,
+    sortIncreasing: bool) -> list[Song]:
     # SELECT * FROM song JOIN artist ON song.artist_id = artist.artist_id GROUP BY song.artist_id HAVING COUNT(*) = ?;
     raise NotImplementedError()
 
 
-def on_this_day(yearsAgo: int) -> list[Song]:
+def on_this_day(yearsAgo: int,
+    sortType: SortType,
+    sortIncreasing: bool) -> list[Song]:
     # SELECT * FROM ranking WHERE week = (SELECT MAX(week) FROM ranking WHERE week < date('now', '-'||?||' year'));
     raise NotImplementedError()
 
