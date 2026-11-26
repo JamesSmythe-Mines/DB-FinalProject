@@ -6,9 +6,21 @@
 - [X] Add SortType parameter to other filter functions (J)
 - [ ] More data cleaning (C)
 - [X] Drop intermediate tables from data loading (J)
-- [ ] Table Displays (J)
-- [ ] Tie UI into backend
+- [\] Table Displays (J)
+  - [ ] Playlist table
+  - [ ] Metric column
+  - [ ] NHW and OTD filters
 - [X] Sort Queries (J)
+
+Todos:
+- [ ] Increasing/decreasing doesn't seem to work
+- [ ] Impliment front-end date bounding for the selectors
+- [ ] Add a 'submit' button instead of re-running search on any changes
+
+Stretch goals:
+- [ ] 'featured' column in left-hand window
+- [ ] Can we stretch table views to fill space?
+
 
 ## By Wednesday
 - [ ] Write-up (B)

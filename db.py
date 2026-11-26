@@ -1,7 +1,7 @@
 from datetime import date
 import sqlite3
 
-from models import DetailedSong, PlaylistSong, Song, SortType
+from models import ChartOccurence, DetailedSong, PlaylistSong, Song, SortType
 
 con = sqlite3.connect("music.sqlite")
 cur = con.cursor()
@@ -42,8 +42,8 @@ def filter_search(
     sortType: SortType,
     sortIncreasing: bool,
     top: int | None = None,
-    startDate: date | None = None,
-    endDate: date | None = None,
+    startDate: str | None = None,
+    endDate: str | None = None,
     artist: str | None = None,
     features: bool = False,
     title: str | None = None,
@@ -77,21 +77,24 @@ def filter_search(
         else:
             query += " AND LOWER(artist.name) LIKE LOWER('%' || :artist || '%')"
     elif title:
-        query += " AND LOWER(song.title) LIKE LOWER('%' || :title || '%')"
+        query += " AND LOWER(song_sort.title) LIKE LOWER('%' || :title || '%')"
 
     sortQuery, metric_col = sortConstructor(sortType, sortIncreasing)
     query += sortQuery
 
     # TODO Set a real limit, this is just for testing
-    query += " LIMIT 20"
+    query += " LIMIT 1000"
 
     print(query)
+    # print(params)
 
     cur.execute(query, params)
 
+    # print("Intermediate")
+
     results = cur.fetchall()
 
-    print(results)
+    # print(results)
 
     songs = []
 
@@ -104,13 +107,19 @@ def filter_search(
             id = item[id_col],
             artist = item[artist_col],
             title = item[title_col],
-            metric = item[metric_col],
+            metric = item[metric_col] if metric_col is not None else None,
         ))
 
     return songs
 
-if __name__ == "__main__":
-    print(filter_search(SortType.CHARTS, False))
+# if __name__ == "__main__":
+#     print(filter_search(
+#         SortType.CHARTS,
+#         False,
+#         # top=1,
+#         # startDate = Date('1959-01-01'),
+#         # endDate
+#         ))
 
 
 def n_hit_wonders(n: int,
@@ -127,9 +136,11 @@ def on_this_day(yearsAgo: int,
     raise NotImplementedError()
 
 
-def get_date_range() -> tuple[date]:
-    # SELECT MIN(week), MAX(week) FROM ranking;
-    raise NotImplementedError()
+def get_date_range() -> tuple[date, date]:
+    cur.execute("SELECT MIN(week), MAX(week) FROM ranking;")
+    min, max = cur.fetchone()
+    min, max = [date.fromisoformat(val) for val in (min, max)]
+    return (min, max)
 
 
 def get_playlist() -> list[PlaylistSong]:
@@ -143,7 +154,39 @@ def add_to_playlist(songId: int):
 
 
 def get_song_details(songId: int) -> DetailedSong:
-    # SELECT song.song_id, title, artist.name FROM song JOIN artist ON song.artist_id = artist.artist_id WHERE song_id = ?;
-    # SELECT artist.name FROM features JOIN artist ON features.artist_id = artist.artist_id WHERE song_id = ?;
-    # SELECT week, rank FROM ranking WHERE song_id = ?;
-    raise NotImplementedError()
+    cur.execute("""
+        SELECT title, artist.name
+        FROM song
+        JOIN artist
+        ON song.artist_id = artist.artist_id
+        WHERE song_id = :song_id;
+        """, {"song_id": songId})
+
+    title, artist = cur.fetchone()
+
+    cur.execute("""
+        SELECT artist.name
+        FROM features
+        JOIN artist
+        ON features.artist_id = artist.artist_id
+        WHERE song_id = :song_id;
+        """, {"song_id": songId})
+
+    features: list[str] = [x[0] for x in cur.fetchall()]
+
+    cur.execute("""
+        SELECT week, rank
+        FROM ranking WHERE song_id = :song_id
+        ORDER BY week DESC;
+        """, {"song_id": songId})
+
+    rankings: list[tuple[date, int]] = cur.fetchall()
+    charts = [ChartOccurence(x, y) for x, y in rankings]
+
+    return DetailedSong(
+        id = songId,
+        title = title,
+        artist = artist,
+        features = features,
+        charts = charts,
+    )

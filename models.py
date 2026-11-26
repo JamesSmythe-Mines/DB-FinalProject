@@ -41,9 +41,8 @@ class DetailedSong(Song):
         artist: str,
         title: str,
         features: list[str],
-        metric: int | None,
     ):
-        super().__init__(id, artist, title, metric)
+        super().__init__(id, artist, title, None)
         self.charts = charts
         self.features = features
 
@@ -56,3 +55,8 @@ class SortType(Enum):
     TITLE = 5
     TOP_CHARTED = 6
     POINTS = 7
+
+class FilterType(Enum):
+    NORMAL = 1
+    NHW = 2
+    OTD = 3
