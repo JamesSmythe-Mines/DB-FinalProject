@@ -179,7 +179,7 @@ DROP TABLE delimiters;
 
 DROP VIEW IF EXISTS song_sort;
 
-CREATE VIEW song_sort AS
+CREATE TABLE song_sort AS
 -- Referenced https://stackoverflow.com/a/36927721
 WITH tally AS (
     WITH grp AS (
@@ -215,3 +215,10 @@ SELECT
 FROM song
 JOIN tally ON song.song_id = tally.song_id
 GROUP BY song.song_id;
+
+CREATE INDEX idx_week ON ranking(week);
+CREATE INDEX idx_charts ON song_sort(num_charts);
+CREATE INDEX idx_charts_row ON song_sort(most_charts_in_a_row);
+CREATE INDEX idx_years_charted ON song_sort(years_charted);
+CREATE INDEX idx_top_charted ON song_sort(top_charted_pos);
+CREATE INDEX idx_points ON song_sort(points);
