@@ -1,3 +1,6 @@
+from typing import Literal
+
+
 import sys
 from PySide6.QtCore import QDate, QItemSelection, QModelIndex, QPersistentModelIndex, QSize, Qt, Signal, Slot, QAbstractTableModel
 from PySide6.QtWidgets import QApplication, QMainWindow, QSizePolicy
@@ -7,7 +10,7 @@ from models import ChartOccurence, DetailedSong, FilterType, SortType, Song
 import db
 
 
-main_table_columns = ("Title", "Artist")
+sortType: SortType = SortType.CHARTS
 
 class FilterModel(QAbstractTableModel):
     def __init__(self, data: list[Song]):
@@ -17,20 +20,30 @@ class FilterModel(QAbstractTableModel):
 
     def data(self, index, role : int = Qt.ItemDataRole.DisplayRole):
         if role == Qt.ItemDataRole.DisplayRole:
-            return self._data[index.row()].__dict__.get(
-                "title" if index.column() == 0 else "artist"
-            , "Unknown")
+            match (index.column()):
+                case 0:
+                    return self._data[index.row()].title
+                case 1:
+                    return self._data[index.row()].artist
+                case 2:
+                    return self._data[index.row()].metric
 
     def set_data(self, data: list[Song]):
         self.layoutAboutToBeChanged.emit()
+        self.modelAboutToBeReset.emit()
+
         self._data = data
+        self.modelReset.emit()
         self.layoutChanged.emit()
 
     def headerData(self, section, orientation, role : int = Qt.ItemDataRole.DisplayRole):
         if role != Qt.ItemDataRole.DisplayRole:
             return None
         if orientation == Qt.Orientation.Horizontal:
-            return ("Title", "Artist")[section]
+            if section == 2:
+                return str(sortType)
+            else:
+                return ("Title", "Artist")[section]
         else:
             return f"{section+1}"
 
@@ -38,7 +51,9 @@ class FilterModel(QAbstractTableModel):
         return len(self._data)
 
     def columnCount(self, parent : "QModelIndex | QPersistentModelIndex" = QModelIndex()):
-        return 2
+        return 3 if sortType in [
+            SortType.CHARTS, SortType.MOST_CHARTS_IN_A_ROW, SortType.YEARS_CHARTED, SortType.TOP_CHARTED, SortType.POINTS
+        ] else 2
 
     selectionChanged = Signal(int)
 
@@ -81,6 +96,8 @@ def nullish(x:str) -> str | None:
     return None if len(x) == 0 else x
 
 class MainWindow(QMainWindow):
+    current_selection: Song | None
+
     def __init__(self):
         super(MainWindow, self).__init__()
         self.ui = Ui_MainWindow()
@@ -101,29 +118,27 @@ class MainWindow(QMainWindow):
 
         self.setup_tables()
 
-        reactive_slots = [
-            self.ui.select_sort_mode.currentIndexChanged,
-            self.ui.select_sort_order.currentIndexChanged,
-            self.ui.date_filter_end.dateChanged,
-            self.ui.date_filter_start.dateChanged,
-            self.ui.select_filter_top.currentIndexChanged,
-            self.ui.text_artist.textChanged,
-            self.ui.text_title.textChanged,
-            self.ui.check_artist_feat.stateChanged,
-        ]
+        self.ui.submit_button.clicked.connect(self.refresh_data)
 
-        for slot in reactive_slots:
-            slot.connect(self.refresh_data)
+        self.ui.add_to_playlist.clicked.connect(self.add_to_playlist)
 
 
     def get_sort_type(self):
         return SortType(self.ui.select_sort_mode.currentIndex()+1)
 
     def get_sort_order(self):
-        return self.ui.select_sort_order.currentIndex == 0
+        return self.ui.select_sort_order.currentIndex() == 1
+
+    @Slot()
+    def add_to_playlist(self):
+        if self.current_selection:
+            db.add_to_playlist(self.current_selection.id)
 
     @Slot()
     def refresh_data(self):
+        global sortType
+        self.current_selection = None
+        sortType = self.get_sort_type()
         match (self.ui.sort_tabs.currentIndex()):
             case (0): # Normal
                 start:str|None = self.ui.date_filter_start.date().toPython().isoformat()
@@ -135,7 +150,7 @@ class MainWindow(QMainWindow):
                     end = None
 
                 self.fm.set_data(db.filter_search(
-                    sortType = self.get_sort_type(),
+                    sortType = sortType,
                     sortIncreasing = self.get_sort_order(),
                     top = int(self.ui.select_filter_top.currentText()),
                     startDate = start,
@@ -145,7 +160,11 @@ class MainWindow(QMainWindow):
                     title = nullish(self.ui.text_title.text()),
                 ))
             case (1): # NHW
-                raise NotImplementedError()
+                self.fm.set_data(db.n_hit_wonders(
+                    sortType = sortType,
+                    sortIncreasing = self.get_sort_order(),
+                    n = int(self.ui.select_nhit.value()),
+                ))
             case (2): # OTD
                 raise NotImplementedError()
             case _:
@@ -164,10 +183,11 @@ class MainWindow(QMainWindow):
 
     @Slot(int)
     def song_selected(self, song_id: int):
-        song: DetailedSong = db.get_song_details(song_id)
-        self.ui.label_title_main.setText("Title: " + song.title)
-        self.ui.label_artist_main.setText("By: " + song.artist + ", Feat: " + ", ".join(song.features))
-        self.rm.set_data(song.charts)
+        self.current_selection = db.get_song_details(song_id)
+        self.ui.label_title_main.setText("Title: " + self.current_selection.title)
+        self.ui.label_artist_main.setText("By: " + self.current_selection.artist + ", Feat: " + ", ".join(self.current_selection.features))
+        self.rm.set_data(self.current_selection.charts)
+
 
     @Slot(int)
     def my_update_size_signal(self, index: int):

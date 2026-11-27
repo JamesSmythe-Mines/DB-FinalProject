@@ -6,16 +6,17 @@
 - [X] Add SortType parameter to other filter functions (J)
 - [ ] More data cleaning (C)
 - [X] Drop intermediate tables from data loading (J)
-- [\] Table Displays (J)
+- [\] Table Displays & Filters (J)
   - [ ] Playlist table
-  - [ ] Metric column
-  - [ ] NHW and OTD filters
+  - [X] Metric column
+  - [X] NHW
+  - [ ] OTD
 - [X] Sort Queries (J)
 
 Todos:
-- [ ] Increasing/decreasing doesn't seem to work
+- [X] Increasing/decreasing doesn't seem to work
 - [ ] Impliment front-end date bounding for the selectors
-- [ ] Add a 'submit' button instead of re-running search on any changes
+- [X] Add a 'submit' button instead of re-running search on any changes
 
 Stretch goals:
 - [ ] 'featured' column in left-hand window

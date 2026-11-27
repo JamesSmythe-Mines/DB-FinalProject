@@ -116,6 +116,8 @@ class Ui_MainWindow(object):
         sizePolicy3.setVerticalStretch(0)
         sizePolicy3.setHeightForWidth(self.select_nhit.sizePolicy().hasHeightForWidth())
         self.select_nhit.setSizePolicy(sizePolicy3)
+        self.select_nhit.setMinimum(1)
+        self.select_nhit.setMaximum(20)
 
         self.horizontalLayout.addWidget(self.select_nhit)
 
@@ -233,6 +235,11 @@ class Ui_MainWindow(object):
 
         self.sort_filter_panel.addWidget(self.group_sort)
 
+        self.submit_button = QPushButton(self.centralwidget)
+        self.submit_button.setObjectName(u"submit_button")
+
+        self.sort_filter_panel.addWidget(self.submit_button)
+
         self.filter_table = QTableView(self.centralwidget)
         self.filter_table.setObjectName(u"filter_table")
         sizePolicy7 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
@@ -329,7 +336,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.sort_tabs.setCurrentIndex(0)
+        self.sort_tabs.setCurrentIndex(1)
         self.select_sort_order.setCurrentIndex(0)
 
 
@@ -378,10 +385,11 @@ class Ui_MainWindow(object):
         self.select_sort_mode.setItemText(5, QCoreApplication.translate("MainWindow", u"Top Charted Position", None))
         self.select_sort_mode.setItemText(6, QCoreApplication.translate("MainWindow", u"Points", None))
 
-        self.select_sort_order.setItemText(0, QCoreApplication.translate("MainWindow", u"Increasing", None))
-        self.select_sort_order.setItemText(1, QCoreApplication.translate("MainWindow", u"Decreasing", None))
+        self.select_sort_order.setItemText(0, QCoreApplication.translate("MainWindow", u"Decreasing", None))
+        self.select_sort_order.setItemText(1, QCoreApplication.translate("MainWindow", u"Increasing", None))
 
-        self.select_sort_order.setCurrentText(QCoreApplication.translate("MainWindow", u"Increasing", None))
+        self.select_sort_order.setCurrentText(QCoreApplication.translate("MainWindow", u"Decreasing", None))
+        self.submit_button.setText(QCoreApplication.translate("MainWindow", u"Submit Search", None))
         self.label_title_main.setText(QCoreApplication.translate("MainWindow", u"Title: SONG_TITLE", None))
         self.add_to_playlist.setText(QCoreApplication.translate("MainWindow", u"Add to playlist", None))
         self.label_artist_main.setText(QCoreApplication.translate("MainWindow", u"By: ARTIST [, featuring X, Y, and Z]", None))

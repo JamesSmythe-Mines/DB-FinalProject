@@ -125,8 +125,44 @@ def filter_search(
 def n_hit_wonders(n: int,
     sortType: SortType,
     sortIncreasing: bool) -> list[Song]:
-    # SELECT * FROM song JOIN artist ON song.artist_id = artist.artist_id GROUP BY song.artist_id HAVING COUNT(*) = ?;
-    raise NotImplementedError()
+    query = """
+        SELECT *
+        FROM song_sort
+        JOIN artist
+        ON song_sort.artist_id = artist.artist_id
+        WHERE song_sort.artist_id IN (
+       	    SELECT artist_id
+            FROM song_sort
+            GROUP BY artist_id
+            HAVING COUNT(*) = 3
+    	)
+        """
+    params = {"n": n}
+
+    sortQuery, metric_col = sortConstructor(sortType, sortIncreasing)
+    query += sortQuery
+
+    print(query)
+
+    cur.execute(query, params)
+
+    results = cur.fetchall()
+
+    songs = []
+
+    id_col = song_sort_columns.index("song_id")
+    title_col = song_sort_columns.index("title")
+    artist_col = -1
+
+    for item in results:
+        songs.append(Song(
+            id = item[id_col],
+            artist = item[artist_col],
+            title = item[title_col],
+            metric = item[metric_col] if metric_col is not None else None,
+        ))
+
+    return songs
 
 
 def on_this_day(yearsAgo: int,
@@ -149,8 +185,10 @@ def get_playlist() -> list[PlaylistSong]:
 
 
 def add_to_playlist(songId: int):
-    # INSERT INTO playlist(song_id, sequence) VALUES (?, (SELECT COALESCE(MAX(sequence)+1, 0) FROM playlist));
-    raise NotImplementedError()
+    cur.execute("""
+        INSERT INTO playlist(song_id, sequence)
+        VALUES (:song_id, (SELECT COALESCE(MAX(sequence)+1, 0) FROM playlist));
+        """, {"song_id": songId})
 
 
 def get_song_details(songId: int) -> DetailedSong:

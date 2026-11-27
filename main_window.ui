@@ -32,7 +32,7 @@
          <enum>QTabWidget::TabPosition::North</enum>
         </property>
         <property name="currentIndex">
-         <number>0</number>
+         <number>1</number>
         </property>
         <widget class="QWidget" name="tab_search">
          <property name="sizePolicy">
@@ -120,6 +120,12 @@
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>20</number>
             </property>
            </widget>
           </item>
@@ -353,7 +359,7 @@
             </sizepolicy>
            </property>
            <property name="currentText">
-            <string>Increasing</string>
+            <string>Decreasing</string>
            </property>
            <property name="currentIndex">
             <number>0</number>
@@ -363,17 +369,24 @@
            </property>
            <item>
             <property name="text">
-             <string>Increasing</string>
+             <string>Decreasing</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string>Decreasing</string>
+             <string>Increasing</string>
             </property>
            </item>
           </widget>
          </item>
         </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="submit_button">
+        <property name="text">
+         <string>Submit Search</string>
+        </property>
        </widget>
       </item>
       <item>

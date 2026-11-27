@@ -55,6 +55,22 @@ class SortType(Enum):
     TITLE = 5
     TOP_CHARTED = 6
     POINTS = 7
+    def __str__(self):
+        match (self):
+            case self.CHARTS:
+                return "Charts"
+            case self.MOST_CHARTS_IN_A_ROW:
+                return "Chart in a Row"
+            case self.YEARS_CHARTED:
+                return "Years Charted"
+            case self.ARTIST:
+                return "Artist Name"
+            case self.TITLE:
+                return "Song Title"
+            case self.TOP_CHARTED:
+                return "Top Chart Position"
+            case self.POINTS:
+                return "Points"
 
 class FilterType(Enum):
     NORMAL = 1
