@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS delimiters (
     delim TEXT
 );
 DELETE FROM delimiters;
-INSERT INTO delimiters VALUES (", "), (" & "), (" + "), (" x "), (" feat. "), (" with "), (" feat "), (" ft. "), (" featuring "), (" vs. ");
+INSERT INTO delimiters VALUES (", "), (" & "), (" + "), (" x "), (" feat. "), (" with "), (" feat "), (" ft. "), (" featuring "), (" vs. "), (" duet with ");
 
 -- TODO:
 -- A (featuring B)
