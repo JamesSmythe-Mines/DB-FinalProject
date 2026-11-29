@@ -124,7 +124,7 @@ WITH RECURSIVE recurse (id, week, rank, title, artist, featuring, remaining) AS 
         )
         WHERE remaining != ''
 
-) SELECT id, week, rank, title, artist, featuring FROM recurse WHERE artist != '' AND ((recurse.featuring != '') or (recurse.remaining = ''));
+) SELECT id, week, rank, title, TRIM(artist) AS artist, TRIM(featuring) AS featuring FROM recurse WHERE artist != '' AND ((recurse.featuring != '') or (recurse.remaining = ''));
 
 -- SELECT * FROM artist_split ORDER BY id;
 
