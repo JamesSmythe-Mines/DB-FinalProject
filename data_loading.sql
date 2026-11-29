@@ -38,6 +38,43 @@ CREATE TABLE raw_incr(
 
 INSERT INTO raw_incr(week, rank, title, artist) SELECT week, rank, title, artist FROM raw;
 
+-- Rewrite "A (Featuring B)" into "A Featuring B" so the splitter can handle it
+UPDATE raw_incr
+SET artist = SUBSTR(artist, 1, INSTR(LOWER(artist), ' (feat'))
+          || SUBSTR(artist, INSTR(LOWER(artist), ' (feat') + 2,
+                    LENGTH(artist) - INSTR(LOWER(artist), ' (feat') - 2)
+WHERE artist LIKE '% (feat%)';
+
+UPDATE raw_incr
+SET artist = SUBSTR(artist, 1, INSTR(LOWER(artist), ' (with '))
+          || SUBSTR(artist, INSTR(LOWER(artist), ' (with ') + 2,
+                    LENGTH(artist) - INSTR(LOWER(artist), ' (with ') - 2)
+WHERE artist LIKE '% (with %)';
+
+UPDATE raw_incr
+SET artist = SUBSTR(artist, 1, INSTR(LOWER(artist), ' (duet '))
+          || SUBSTR(artist, INSTR(LOWER(artist), ' (duet ') + 2,
+                    LENGTH(artist) - INSTR(LOWER(artist), ' (duet ') - 2)
+WHERE artist LIKE '% (duet %)';
+
+UPDATE raw_incr
+SET artist = SUBSTR(artist, 1, INSTR(LOWER(artist), ' (& '))
+          || SUBSTR(artist, INSTR(LOWER(artist), ' (& ') + 2,
+                    LENGTH(artist) - INSTR(LOWER(artist), ' (& ') - 2)
+WHERE artist LIKE '% (& %)';
+
+UPDATE raw_incr
+SET artist = SUBSTR(artist, 1, INSTR(LOWER(artist), ' [duet '))
+          || SUBSTR(artist, INSTR(LOWER(artist), ' [duet ') + 2,
+                    LENGTH(artist) - INSTR(LOWER(artist), ' [duet ') - 2)
+WHERE artist LIKE '% [duet %]';
+
+UPDATE raw_incr
+SET artist = SUBSTR(artist, 1, INSTR(LOWER(artist), ' [feat'))
+          || SUBSTR(artist, INSTR(LOWER(artist), ' [feat') + 2,
+                    LENGTH(artist) - INSTR(LOWER(artist), ' [feat') - 2)
+WHERE artist LIKE '% [feat%]';
+
 -- ADDED FOR TESTING
 -- DELETE FROM raw_incr;
 -- INSERT INTO raw_incr(week, rank, title, artist) VALUES
