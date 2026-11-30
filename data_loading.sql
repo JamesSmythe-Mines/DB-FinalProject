@@ -9,6 +9,11 @@ DROP TABLE IF EXISTS raw_incr;
 DROP TABLE IF EXISTS artist_split;
 DROP TABLE IF EXISTS with_artist_ids;
 DROP TABLE IF EXISTS with_song_ids;
+DROP TABLE IF EXISTS known;
+DROP TABLE IF EXISTS risky;
+DROP TABLE IF EXISTS protected;
+DROP TABLE IF EXISTS pieces;
+DROP TABLE IF EXISTS performer;
 
 CREATE TABLE raw(
     week TEXT NOT NULL,
@@ -90,7 +95,125 @@ CREATE TABLE IF NOT EXISTS delimiters (
     delim TEXT
 );
 DELETE FROM delimiters;
-INSERT INTO delimiters VALUES (", "), (" & "), (" + "), (" x "), (" feat. "), (" with "), (" feat "), (" ft. "), (" featuring "), (" vs. "), (" duet with ");
+INSERT INTO delimiters VALUES (", "), (" & "), (" + "), (" x "), (" feat. "), (" with "), (" feat "), (" ft. "), (" featuring "), (" vs. "), (" duet with "), (" and ");
+
+-- ---------------------------------------------------------------------------
+-- Protect band names that contain a delimiter ("Simon & Garfunkel", "Earth, Wind & Fire",
+-- "Lil Nas X") so the splitter doesn't break them apart.
+--
+-- Rule: a performer name containing ", " " & " " x " or " and " is treated like one band name
+-- UNLESS (a) it can be cut into two halves that are both known artists
+-- ("Drake & 21 Savage", "Lil Nas X & Jack Harlow"), or (b) cutting at every one of those
+-- delimiters gives pieces that are all known artists ("Metro Boomin, Future & Chris Brown").
+-- Protected names get their spaces swapped for '~' (which never appears in the data),
+-- so no delimiter can match inside them. The '~' is swapped back after the split.
+-- ---------------------------------------------------------------------------
+
+-- The delimiters that are sometimes part of a band's name
+CREATE TABLE risky (delim TEXT);
+INSERT INTO risky VALUES (', '), (' & '), (' x '), (' and ');
+
+-- "Known" artist names: every performer string, plus every piece you get by splitting
+-- performer strings ONLY on the safe delimiters (featuring, with, ...). That way
+-- "Drake Featuring Metro Boomin" makes "metro boomin" known even if he never charted alone.
+CREATE TABLE known AS
+WITH RECURSIVE split(piece, rest) AS (
+    SELECT NULL, LOWER(artist) FROM (SELECT DISTINCT artist FROM raw_incr)
+    UNION ALL
+    SELECT CASE WHEN delim IS NULL THEN TRIM(rest)
+                ELSE TRIM(SUBSTR(rest, 1, INSTR(rest, delim) - 1)) END,
+           CASE WHEN delim IS NULL THEN NULL
+                ELSE SUBSTR(rest, INSTR(rest, delim) + LENGTH(delim)) END
+    FROM split LEFT JOIN delimiters
+        ON delim NOT IN (SELECT delim FROM risky)
+       AND INSTR(split.rest, delim) = (
+            SELECT MIN(INSTR(split.rest, d.delim)) FROM delimiters d
+            WHERE d.delim NOT IN (SELECT delim FROM risky) AND INSTR(split.rest, d.delim) > 0)
+    WHERE rest IS NOT NULL
+)
+SELECT DISTINCT piece AS name FROM split WHERE piece IS NOT NULL AND piece != '';
+CREATE INDEX idx_known ON known(name);
+
+CREATE TABLE protected AS
+WITH candidates AS (
+
+    -- Performer names with no "featuring"-style delimiter in them.
+    -- Padded with spaces so a trailing " X" (Lil Nas X) still matches ' x '.
+
+    SELECT DISTINCT artist AS name, ' ' || LOWER(artist) || ' ' AS padded
+    FROM raw_incr
+    WHERE NOT EXISTS (
+        SELECT 1 FROM delimiters d
+        WHERE d.delim NOT IN (SELECT delim FROM risky)
+          AND INSTR(' ' || LOWER(artist) || ' ', d.delim) > 0
+    )
+),
+cuts AS (
+    -- Every place a risky delimiter appears (first occurrence of each)
+    SELECT name, delim, INSTR(padded, delim) AS pos
+    FROM candidates JOIN risky ON INSTR(padded, delim) > 0
+),
+halves AS (
+    -- Positions are shifted by 1 because of the leading pad space
+    SELECT name,
+           LOWER(TRIM(SUBSTR(name, 1, pos - 2))) AS left_half,
+           LOWER(TRIM(SUBSTR(name, pos + LENGTH(delim) - 1))) AS right_half
+    FROM cuts
+)
+-- Keep the name whole unless SOME cut gives two halves that are both known artists
+SELECT DISTINCT name FROM halves h
+WHERE NOT EXISTS (
+    SELECT 1 FROM halves h2
+    WHERE h2.name = h.name
+      AND h2.left_half IN (SELECT name FROM known)
+      AND h2.right_half IN (SELECT name FROM known)
+);
+
+-- ...and also unless splitting at EVERY risky delimiter gives pieces that are all known
+-- artists ("Metro Boomin, Future & Chris Brown" is a collaboration, not a band).
+CREATE TABLE pieces AS
+WITH RECURSIVE split(name, piece, rest) AS (
+    SELECT name, NULL, ' ' || LOWER(name) || ' ' FROM protected
+    UNION ALL
+    SELECT name,
+           CASE WHEN delim IS NULL THEN TRIM(rest)
+                ELSE TRIM(SUBSTR(rest, 1, INSTR(rest, delim) - 1)) END,
+           CASE WHEN delim IS NULL THEN NULL
+                ELSE ' ' || SUBSTR(rest, INSTR(rest, delim) + LENGTH(delim)) END
+    FROM split LEFT JOIN risky
+        ON INSTR(split.rest, delim) = (
+            SELECT MIN(INSTR(split.rest, delim)) FROM risky WHERE INSTR(split.rest, delim) > 0)
+    WHERE rest IS NOT NULL
+)
+SELECT name, piece FROM split WHERE piece IS NOT NULL;
+
+DELETE FROM protected
+WHERE NOT EXISTS (
+    SELECT 1 FROM pieces
+    WHERE pieces.name = protected.name AND pieces.piece NOT IN (SELECT name FROM known)
+);
+
+-- Swap spaces for '~' inside protected names (longest match first).
+-- Done on the ~11k distinct performer strings rather than all 356k chart rows (much faster),
+-- then mapped back. Run twice in case one string contains two protected names.
+CREATE TABLE performer AS SELECT DISTINCT artist AS orig, artist AS fixed FROM raw_incr;
+CREATE INDEX idx_performer_orig ON performer(orig);
+
+UPDATE performer
+SET fixed = (SELECT REPLACE(performer.fixed, p.name, REPLACE(p.name, ' ', '~'))
+             FROM protected p WHERE INSTR(performer.fixed, p.name) > 0
+             ORDER BY LENGTH(p.name) DESC LIMIT 1)
+WHERE EXISTS (SELECT 1 FROM protected p WHERE INSTR(performer.fixed, p.name) > 0);
+
+UPDATE performer
+SET fixed = (SELECT REPLACE(performer.fixed, p.name, REPLACE(p.name, ' ', '~'))
+             FROM protected p WHERE INSTR(performer.fixed, p.name) > 0
+             ORDER BY LENGTH(p.name) DESC LIMIT 1)
+WHERE EXISTS (SELECT 1 FROM protected p WHERE INSTR(performer.fixed, p.name) > 0);
+
+UPDATE raw_incr SET artist = performer.fixed
+FROM performer
+WHERE performer.orig = raw_incr.artist AND performer.fixed != performer.orig;
 
 -- TODO:
 -- A (featuring B)
@@ -161,8 +284,7 @@ WITH RECURSIVE recurse (id, week, rank, title, artist, featuring, remaining) AS 
         )
         WHERE remaining != ''
 
-) SELECT id, week, rank, title, TRIM(artist) AS artist, TRIM(featuring) AS featuring FROM recurse WHERE artist != '' AND ((recurse.featuring != '') or (recurse.remaining = ''));
-
+) SELECT id, week, rank, title, TRIM(REPLACE(artist, '~', ' ')) AS artist, TRIM(REPLACE(featuring, '~', ' ')) AS featuring FROM recurse WHERE artist != '' AND ((recurse.featuring != '') or (recurse.remaining = ''));
 -- SELECT * FROM artist_split ORDER BY id;
 
 with all_artists AS (SELECT DISTINCT artist from artist_split UNION SELECT DISTINCT featuring AS artist FROM artist_split WHERE featuring != '')
@@ -213,6 +335,11 @@ DROP TABLE artist_split;
 DROP TABLE with_artist_ids;
 DROP TABLE with_song_ids;
 DROP TABLE delimiters;
+DROP TABLE known;
+DROP TABLE risky;
+DROP TABLE protected;
+DROP TABLE pieces;
+DROP TABLE performer;
 
 DROP VIEW IF EXISTS song_sort;
 
