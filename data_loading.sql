@@ -98,23 +98,23 @@ DELETE FROM delimiters;
 INSERT INTO delimiters VALUES (", "), (" & "), (" + "), (" x "), (" feat. "), (" with "), (" feat "), (" ft. "), (" featuring "), (" vs. "), (" duet with "), (" and ");
 
 -- ---------------------------------------------------------------------------
--- Protect band names that contain a delimiter ("Simon & Garfunkel", "Earth, Wind & Fire",
+-- Protect band names that contain a delimeter ("Simon & Garfunkel", "Earth, Wind & Fire",
 -- "Lil Nas X") so the splitter doesn't break them apart.
 --
 -- Rule: a performer name containing ", " " & " " x " or " and " is treated like one band name
 -- UNLESS (a) it can be cut into two halves that are both known artists
 -- ("Drake & 21 Savage", "Lil Nas X & Jack Harlow"), or (b) cutting at every one of those
--- delimiters gives pieces that are all known artists ("Metro Boomin, Future & Chris Brown").
+-- delimeters gives pieces that are all known artists ("Metro Boomin, Future & Chris Brown").
 -- Protected names get their spaces swapped for '~' (which never appears in the data),
--- so no delimiter can match inside them. The '~' is swapped back after the split.
+-- so no delimeter can match inside them. The '~' is swapped back after the split.
 -- ---------------------------------------------------------------------------
 
--- The delimiters that are sometimes part of a band's name
+-- The delimeters that are sometimes part of a band's name
 CREATE TABLE risky (delim TEXT);
 INSERT INTO risky VALUES (', '), (' & '), (' x '), (' and ');
 
 -- "Known" artist names: every performer string, plus every piece you get by splitting
--- performer strings ONLY on the safe delimiters (featuring, with, ...). That way
+-- performer strings ONLY on the safe delimeters (featuring, with, ...). That way
 -- "Drake Featuring Metro Boomin" makes "metro boomin" known even if he never charted alone.
 CREATE TABLE known AS
 WITH RECURSIVE split(piece, rest) AS (
@@ -169,7 +169,7 @@ WHERE NOT EXISTS (
       AND h2.right_half IN (SELECT name FROM known)
 );
 
--- ...and also unless splitting at EVERY risky delimiter gives pieces that are all known
+-- also unless splitting at EVERY risky delimiter gives pieces that are all known
 -- artists ("Metro Boomin, Future & Chris Brown" is a collaboration, not a band).
 CREATE TABLE pieces AS
 WITH RECURSIVE split(name, piece, rest) AS (
@@ -215,19 +215,24 @@ UPDATE raw_incr SET artist = performer.fixed
 FROM performer
 WHERE performer.orig = raw_incr.artist AND performer.fixed != performer.orig;
 
--- TODO:
--- A (featuring B)
---      To fix: strip out parenthesis that match this case up front
--- A and B
--- & is dangerous: Simon & Garfunkel shouldn't be split up
--- X is dangerous: `Lil Nas X & Jack Harlow` becomes 'Lil Nas' and '& Jack Harlow'
---      To fix: replace Nas X with Nas-X, then swap back after
--- Case insensitivity like '$uicideBoy$' and '$uicideboy$'
--- are 'N Sync and *NSYNC different?
--- Some names, after filtering, start with spaces. Should strip whitespace on starts & ends
-
--- Errors:
--- 2Pac + Outlawz
+-- DATA CLEANING SUMMARY
+-- The PERFORMER column packs several artists into one string with many notations
+-- ("A Featuring B", "A & B", "A, B & C", "A x B", "A (Featuring B)", "A Duet With B").
+-- Cleaning steps, in order:
+--   1. Rewrite paranthesized credits "A (Featuring B)" / "A [Duet With B]" into "A Featuring B".
+--   2. Protect real band names containing a delimeter (Simon & Garfunkel, Earth, Wind & Fire,
+--      Lil Nas X) by swapping their spaces for '~' so the splitter can't match inside them.
+--   3. Split the performer string on every delimeter.
+--   4. Trim whitespace and restore the '~' to spaces.
+--   5. Merge artist names / song titles that differ only by capitalization ('2Pac' / '2pac'),
+--      keeping the spelling used on the most chart rows.
+--
+-- Known limitations:
+--   - Aliases are not merged: 'N Sync / *NSYNC, Tupac / 2Pac, Outlawz / The Outlawz.
+--   - A few collaborations are kept as one name ("Justin Bieber & benny blanco") because
+--     one half never appears anywhere else in the data. Search still finds them as it uses LIKE.
+--   - "Tom Petty & The Heartbreakers With Stevie Nicks" splits off "The Heartbreakers" (1 song).
+--   - Source typos are left as-is (e.g. "Portrai" for "Portrait").
 
 CREATE TABLE artist_split AS
 WITH RECURSIVE recurse (id, week, rank, title, artist, featuring, remaining) AS (
@@ -287,27 +292,42 @@ WITH RECURSIVE recurse (id, week, rank, title, artist, featuring, remaining) AS 
 ) SELECT id, week, rank, title, TRIM(REPLACE(artist, '~', ' ')) AS artist, TRIM(REPLACE(featuring, '~', ' ')) AS featuring FROM recurse WHERE artist != '' AND ((recurse.featuring != '') or (recurse.remaining = ''));
 -- SELECT * FROM artist_split ORDER BY id;
 
-with all_artists AS (SELECT DISTINCT artist from artist_split UNION SELECT DISTINCT featuring AS artist FROM artist_split WHERE featuring != '')
+-- When the same artist is spelled with different capitalization ('2Pac' / '2pac'),
+-- keep only the spelling that appears on the most chart rows.
+WITH all_artists AS (
+    SELECT artist AS name FROM artist_split
+    UNION ALL
+    SELECT featuring AS name FROM artist_split WHERE featuring != ''
+),
+spellings AS (
+    SELECT name, COUNT(*) AS uses FROM all_artists GROUP BY name
+)
 INSERT INTO artist(name)
-SELECT artist from all_artists;
+SELECT name FROM (
+    SELECT name, MAX(uses) FROM spellings GROUP BY name COLLATE NOCASE
+);
 
 CREATE TABLE with_artist_ids AS
-SELECT artist_split.*, artist.artist_id FROM artist_split JOIN artist ON artist_split.artist = artist.name;
+SELECT artist_split.*, artist.artist_id FROM artist_split JOIN artist ON artist_split.artist = artist.name COLLATE NOCASE;
 
 -- Now that we've got artist ids, drop the artist name column
 ALTER TABLE with_artist_ids DROP COLUMN artist;
 
 INSERT INTO song(title, artist_id)
-SELECT DISTINCT title, artist_id FROM with_artist_ids;
+SELECT title, artist_id FROM (
+    SELECT title, artist_id, MAX(uses) FROM (
+        SELECT title, artist_id, COUNT(*) AS uses FROM with_artist_ids GROUP BY title, artist_id
+    )
+    GROUP BY title COLLATE NOCASE, artist_id
+);
 
 CREATE TABLE with_song_ids AS
-SELECT with_artist_ids.*, song.song_id FROM with_artist_ids JOIN song ON with_artist_ids.title = song.title AND with_artist_ids.artist_id = song.artist_id;
-
+SELECT with_artist_ids.*, song.song_id FROM with_artist_ids JOIN song ON with_artist_ids.title = song.title COLLATE NOCASE AND with_artist_ids.artist_id = song.artist_id;
 ALTER TABLE with_song_ids DROP COLUMN title;
 ALTER TABLE with_song_ids DROP COLUMN artist_id;
 
 INSERT INTO features(artist_id, song_id)
-SELECT DISTINCT artist.artist_id as artist_id, song_id from with_song_ids JOIN artist ON featuring = name;
+SELECT DISTINCT artist.artist_id as artist_id, song_id from with_song_ids JOIN artist ON featuring = name COLLATE NOCASE;
 
 ALTER TABLE with_song_ids DROP COLUMN featuring;
 
