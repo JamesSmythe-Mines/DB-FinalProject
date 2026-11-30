@@ -9,14 +9,15 @@ DROP TABLE IF EXISTS playlist;
 
 CREATE TABLE artist (
     artist_id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL UNIQUE
+    name TEXT NOT NULL UNIQUE COLLATE NOCASE
 );
 
 CREATE TABLE song (
     song_id INTEGER PRIMARY KEY,
-    title TEXT NOT NULL,
+    title TEXT NOT NULL COLLATE NOCASE,
     artist_id INTEGER NOT NULL,
-    FOREIGN KEY(artist_id) REFERENCES artist(artist_id)
+    FOREIGN KEY(artist_id) REFERENCES artist(artist_id),
+    UNIQUE(title, artist_id)
 );
 
 CREATE TABLE ranking (
