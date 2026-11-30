@@ -6,3 +6,4 @@ test.*sql*
 #mac stuff
 venv/
 .DS_Store
+music.sqlite-journal

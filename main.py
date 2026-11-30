@@ -1,21 +1,18 @@
-from typing import Literal
-
-
 import sys
 from PySide6.QtCore import QDate, QItemSelection, QModelIndex, QPersistentModelIndex, QSize, Qt, Signal, Slot, QAbstractTableModel
-from PySide6.QtWidgets import QApplication, QMainWindow, QSizePolicy
+from PySide6.QtWidgets import QApplication, QMainWindow, QSizePolicy, QHeaderView
 from ui_mainwindow import Ui_MainWindow
 
-from models import ChartOccurence, DetailedSong, FilterType, SortType, Song
+from models import ChartOccurence, PlaylistItem, SortType, Song
 import db
 
 
 sortType: SortType = SortType.CHARTS
 
 class FilterModel(QAbstractTableModel):
-    def __init__(self, data: list[Song]):
+    def __init__(self):
         super().__init__()
-        self._data = data
+        self._data = []
         self._selected: None | Song = None
 
     def data(self, index, role : int = Qt.ItemDataRole.DisplayRole):
@@ -91,12 +88,60 @@ class RankModel(QAbstractTableModel):
     def columnCount(self, parent : "QModelIndex | QPersistentModelIndex" = QModelIndex()):
         return 2
 
+class PlaylistModel(QAbstractTableModel):
+    def __init__(self):
+        super().__init__()
+        self._data: list[PlaylistItem|None] = []
+
+    def set_data(self, data: list[PlaylistItem]):
+        self.layoutAboutToBeChanged.emit()
+
+        self._data = []
+
+        for item in data:
+            while item.seqNum-1 >= len(self._data):
+                self._data.append(None)
+            self._data[item.seqNum-1] = item
+
+        self.layoutChanged.emit()
+
+    def data(self, index, role : int = Qt.ItemDataRole.DisplayRole):
+        if role == Qt.ItemDataRole.DisplayRole:
+            if index.column() == 0:
+                return self._data[index.row()].song.title
+            elif index.column() == 1:
+                return self._data[index.row()].song.artist
+
+    def headerData(self, section, orientation, role : int = Qt.ItemDataRole.DisplayRole):
+        if role != Qt.ItemDataRole.DisplayRole:
+            return None
+        if orientation == Qt.Orientation.Horizontal:
+            return ("Song Title", "Artist")[section]
+        else:
+            return f"{section+1}"
+
+    def rowCount(self, parent : "QModelIndex | QPersistentModelIndex" = QModelIndex()):
+        return len(self._data)
+
+    def columnCount(self, parent : "QModelIndex | QPersistentModelIndex" = QModelIndex()):
+        return 2
+
+    selectionChanged = Signal(int)
+
+    @Slot(QItemSelection, QItemSelection)
+    def update_selection(self, selected: QModelIndex, deselected: QModelIndex):
+        self._selected = self._data[selected.row()]
+        if self._selected is not None:
+            self.selectionChanged.emit(self._selected.seqNum)
+
 
 def nullish(x:str) -> str | None:
     return None if len(x) == 0 else x
 
 class MainWindow(QMainWindow):
     current_selection: Song | None
+    playlist_selection: PlaylistItem | None
+    playlist: list[PlaylistItem]
 
     def __init__(self):
         super(MainWindow, self).__init__()
@@ -119,8 +164,10 @@ class MainWindow(QMainWindow):
         self.setup_tables()
 
         self.ui.submit_button.clicked.connect(self.refresh_data)
-
         self.ui.add_to_playlist.clicked.connect(self.add_to_playlist)
+        self.ui.playlist_delete_button.clicked.connect(self.playlist_delete)
+        self.ui.playlist_moveup_button.clicked.connect(self.playlist_up)
+        self.ui.playlist_movedown_button.clicked.connect(self.playlist_down)
 
 
     def get_sort_type(self):
@@ -129,10 +176,44 @@ class MainWindow(QMainWindow):
     def get_sort_order(self):
         return self.ui.select_sort_order.currentIndex() == 1
 
+    @Slot(int)
+    def select_playlist_item(self, seqNum: int):
+        self.ui.playlist_delete_button.setEnabled(True)
+        self.ui.playlist_movedown_button.setEnabled(True)
+        self.ui.playlist_moveup_button.setEnabled(True)
+        self.playlist_selection = [x for x in self.playlist if x.seqNum == seqNum][0]
+        self.song_selected(self.playlist_selection.song.id)
+
+
+    @Slot()
+    def playlist_delete(self):
+        if (self.playlist_selection is not None):
+            db.remove_from_playlist(self.playlist_selection.seqNum)
+            self.refresh_playlist()
+
+    @Slot()
+    def playlist_up(self):
+        if (self.playlist_selection is not None):
+            db.move_up_in_playlist(self.playlist_selection.seqNum)
+            self.refresh_playlist()
+            self.ui.playlist_table.selectRow(self.playlist_selection.seqNum-2)
+    @Slot()
+    def playlist_down(self):
+        if (self.playlist_selection is not None):
+            db.move_down_in_playlist(self.playlist_selection.seqNum)
+            self.refresh_playlist()
+            self.ui.playlist_table.selectRow(self.playlist_selection.seqNum)
+
     @Slot()
     def add_to_playlist(self):
         if self.current_selection:
             db.add_to_playlist(self.current_selection.id)
+        self.refresh_playlist()
+
+    @Slot()
+    def refresh_playlist(self):
+        self.playlist = db.get_playlist()
+        self.pm.set_data(self.playlist)
 
     @Slot()
     def refresh_data(self):
@@ -149,10 +230,14 @@ class MainWindow(QMainWindow):
                 if end == self.maxDate:
                     end = None
 
+                top = int(self.ui.select_filter_top.currentText())
+                if top == 100:
+                    top = None
+
                 self.fm.set_data(db.filter_search(
                     sortType = sortType,
                     sortIncreasing = self.get_sort_order(),
-                    top = int(self.ui.select_filter_top.currentText()),
+                    top = top,
                     startDate = start,
                     endDate = end,
                     artist = nullish(self.ui.text_artist.text()),
@@ -176,14 +261,26 @@ class MainWindow(QMainWindow):
                 exit(1)
 
     def setup_tables(self):
-        self.fm = FilterModel([])
+        self.fm = FilterModel()
         self.ui.filter_table.setModel(self.fm)
+
         self.ui.filter_table.selectionModel().currentChanged.connect(self.fm.update_selected_song)
         self.fm.selectionChanged.connect(self.song_selected)
         self.refresh_data()
 
         self.rm = RankModel()
         self.ui.main_table.setModel(self.rm)
+
+        self.pm = PlaylistModel()
+        self.ui.playlist_table.setModel(self.pm)
+
+        self.ui.playlist_table.selectionModel().currentChanged.connect(self.pm.update_selection)
+        self.pm.selectionChanged.connect(self.select_playlist_item)
+        self.refresh_playlist()
+
+        self.ui.filter_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.ui.main_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.ui.playlist_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
 
     @Slot(int)
     def song_selected(self, song_id: int):

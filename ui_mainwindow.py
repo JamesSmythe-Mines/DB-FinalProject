@@ -16,12 +16,12 @@ from PySide6.QtGui import (QAction, QBrush, QColor, QConicalGradient,
     QIcon, QImage, QKeySequence, QLinearGradient,
     QPainter, QPalette, QPixmap, QRadialGradient,
     QTransform)
-from PySide6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox,
-    QDateEdit, QGroupBox, QHBoxLayout, QHeaderView,
-    QLabel, QLineEdit, QMainWindow, QMenu,
-    QMenuBar, QPushButton, QSizePolicy, QSpacerItem,
-    QSpinBox, QStatusBar, QTabWidget, QTableView,
-    QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QAbstractItemView, QAbstractScrollArea, QApplication, QCheckBox,
+    QComboBox, QDateEdit, QGroupBox, QHBoxLayout,
+    QHeaderView, QLabel, QLineEdit, QMainWindow,
+    QMenu, QMenuBar, QPushButton, QSizePolicy,
+    QSpacerItem, QSpinBox, QStatusBar, QTabWidget,
+    QTableView, QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -305,6 +305,7 @@ class Ui_MainWindow(object):
 
         self.main_table = QTableView(self.centralwidget)
         self.main_table.setObjectName(u"main_table")
+        self.main_table.setSizeAdjustPolicy(QAbstractScrollArea.SizeAdjustPolicy.AdjustIgnored)
         self.main_table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
         self.main_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
 
@@ -317,23 +318,23 @@ class Ui_MainWindow(object):
         self.playlist_panel.setObjectName(u"playlist_panel")
         self.horizontalLayout_4 = QHBoxLayout()
         self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
-        self.pushButton = QPushButton(self.centralwidget)
-        self.pushButton.setObjectName(u"pushButton")
-        self.pushButton.setEnabled(False)
+        self.playlist_delete_button = QPushButton(self.centralwidget)
+        self.playlist_delete_button.setObjectName(u"playlist_delete_button")
+        self.playlist_delete_button.setEnabled(False)
 
-        self.horizontalLayout_4.addWidget(self.pushButton)
+        self.horizontalLayout_4.addWidget(self.playlist_delete_button)
 
-        self.pushButton_3 = QPushButton(self.centralwidget)
-        self.pushButton_3.setObjectName(u"pushButton_3")
-        self.pushButton_3.setEnabled(False)
+        self.playlist_moveup_button = QPushButton(self.centralwidget)
+        self.playlist_moveup_button.setObjectName(u"playlist_moveup_button")
+        self.playlist_moveup_button.setEnabled(False)
 
-        self.horizontalLayout_4.addWidget(self.pushButton_3)
+        self.horizontalLayout_4.addWidget(self.playlist_moveup_button)
 
-        self.pushButton_2 = QPushButton(self.centralwidget)
-        self.pushButton_2.setObjectName(u"pushButton_2")
-        self.pushButton_2.setEnabled(False)
+        self.playlist_movedown_button = QPushButton(self.centralwidget)
+        self.playlist_movedown_button.setObjectName(u"playlist_movedown_button")
+        self.playlist_movedown_button.setEnabled(False)
 
-        self.horizontalLayout_4.addWidget(self.pushButton_2)
+        self.horizontalLayout_4.addWidget(self.playlist_movedown_button)
 
 
         self.playlist_panel.addLayout(self.horizontalLayout_4)
@@ -427,9 +428,9 @@ class Ui_MainWindow(object):
         self.label_title_main.setText(QCoreApplication.translate("MainWindow", u"Title: SONG_TITLE", None))
         self.add_to_playlist.setText(QCoreApplication.translate("MainWindow", u"Add to playlist", None))
         self.label_artist_main.setText(QCoreApplication.translate("MainWindow", u"By: ARTIST [, featuring X, Y, and Z]", None))
-        self.pushButton.setText(QCoreApplication.translate("MainWindow", u"Delete", None))
-        self.pushButton_3.setText(QCoreApplication.translate("MainWindow", u"Move Up", None))
-        self.pushButton_2.setText(QCoreApplication.translate("MainWindow", u"Move Down", None))
+        self.playlist_delete_button.setText(QCoreApplication.translate("MainWindow", u"Delete", None))
+        self.playlist_moveup_button.setText(QCoreApplication.translate("MainWindow", u"Move Up", None))
+        self.playlist_movedown_button.setText(QCoreApplication.translate("MainWindow", u"Move Down", None))
         self.menuPage_1.setTitle(QCoreApplication.translate("MainWindow", u"File", None))
     # retranslateUi
 

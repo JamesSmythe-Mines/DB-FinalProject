@@ -1,7 +1,7 @@
 from datetime import date
 import sqlite3
 
-from models import ChartOccurence, DetailedSong, PlaylistSong, Song, SortType
+from models import ChartOccurence, DetailedSong, PlaylistItem, Song, SortType
 
 con = sqlite3.connect("music.sqlite")
 cur = con.cursor()
@@ -210,16 +210,36 @@ def get_date_range() -> tuple[date, date]:
     return (min, max)
 
 
-def get_playlist() -> list[PlaylistSong]:
-    # SELECT sequence, song_id FROM playlist
-    raise NotImplementedError()
+def get_playlist() -> list[PlaylistItem]:
+    cur.execute("""
+        SELECT sequence, artist.name, song.*
+        FROM playlist
+        JOIN song ON song.song_id = playlist.song_id
+        JOIN artist ON song.artist_id = artist.artist_id;
+    """)
+    results = cur.fetchall()
 
+    playlist: list[PlaylistItem] = []
+
+    # print("Playlist:")
+    # print(results)
+
+    for item in results:
+        playlist.append(PlaylistItem(item[0], Song(
+            id = item[2],
+            artist = item[1],
+            title = item[3],
+            metric = None,
+        )))
+
+    return playlist
 
 def add_to_playlist(songId: int):
     cur.execute("""
         INSERT INTO playlist(song_id, sequence)
         VALUES (:song_id, (SELECT COALESCE(MAX(sequence)+1, 0) FROM playlist));
         """, {"song_id": songId})
+    con.commit()
 
 
 def get_song_details(songId: int) -> DetailedSong:

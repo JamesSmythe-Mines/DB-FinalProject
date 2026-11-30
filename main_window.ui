@@ -504,6 +504,9 @@
       </item>
       <item>
        <widget class="QTableView" name="main_table">
+        <property name="sizeAdjustPolicy">
+         <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustIgnored</enum>
+        </property>
         <property name="selectionMode">
          <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
         </property>
@@ -519,7 +522,7 @@
       <item>
        <layout class="QHBoxLayout" name="horizontalLayout_4">
         <item>
-         <widget class="QPushButton" name="pushButton">
+         <widget class="QPushButton" name="playlist_delete_button">
           <property name="enabled">
            <bool>false</bool>
           </property>
@@ -529,7 +532,7 @@
          </widget>
         </item>
         <item>
-         <widget class="QPushButton" name="pushButton_3">
+         <widget class="QPushButton" name="playlist_moveup_button">
           <property name="enabled">
            <bool>false</bool>
           </property>
@@ -539,7 +542,7 @@
          </widget>
         </item>
         <item>
-         <widget class="QPushButton" name="pushButton_2">
+         <widget class="QPushButton" name="playlist_movedown_button">
           <property name="enabled">
            <bool>false</bool>
           </property>

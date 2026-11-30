@@ -14,24 +14,15 @@ class Song:
         self.metric = metric
 
 
-class PlaylistSong(Song):
-    def __init__(
-        self,
-        playlistSeq: int,
-        id: int,
-        artist: str,
-        title: str,
-        metric: int | None,
-    ):
-        super().__init__(id, artist, title, metric)
-        self.playlistSeq = playlistSeq
-
-
 class ChartOccurence:
     def __init__(self, date: date, rank: int):
         self.date = date
         self.rank = rank
 
+class PlaylistItem:
+    def __init__(self, seqNum: int, song: Song):
+        self.seqNum = seqNum
+        self.song = song
 
 class DetailedSong(Song):
     def __init__(
