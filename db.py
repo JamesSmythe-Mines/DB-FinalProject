@@ -240,3 +240,29 @@ def remove_from_playlist(sequence: int):
         """, {"seq": sequence})
     
     con.commit()
+
+def move_up_in_playlist(sequence: int):
+
+    # Only swap if both this song and the one above it exist
+    # (does nothing for the first song in the list)
+    cur.execute("""
+        SELECT COUNT(*) FROM playlist
+        WHERE sequence IN (:seq, :seq - 1);
+        """, {"seq": sequence})
+    
+    if cur.fetchone()[0] != 2:
+        return
+    
+    # Swap positions: this song takes sequence-1, the song above takes sequence
+    cur.execute("""
+        UPDATE playlist
+        SET sequence = CASE WHEN sequence = :seq THEN :seq - 1 ELSE :seq END
+        WHERE sequence IN (:seq, :seq - 1);
+        """, {"seq": sequence})
+    con.commit()
+
+
+def move_down_in_playlist(sequence: int):
+    
+    # Moving song #3 down is the same as moving song #4 up
+    move_up_in_playlist(sequence + 1)
