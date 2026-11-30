@@ -166,7 +166,11 @@ class MainWindow(QMainWindow):
                     n = int(self.ui.select_nhit.value()),
                 ))
             case (2): # OTD
-                raise NotImplementedError()
+                self.fm.set_data(db.on_this_day(
+                    sortType = sortType,
+                    sortIncreasing = self.get_sort_order(),
+                    yearsAgo = int(self.ui.select_otd.currentText()),
+                ))
             case _:
                 print(f"Unknown search type {self.ui.sort_tabs.currentIndex()}")
                 exit(1)

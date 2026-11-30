@@ -134,7 +134,7 @@ def n_hit_wonders(n: int,
        	    SELECT artist_id
             FROM song_sort
             GROUP BY artist_id
-            HAVING COUNT(*) = 3
+            HAVING COUNT(*) = :n
     	)
         """
     params = {"n": n}
@@ -168,8 +168,39 @@ def n_hit_wonders(n: int,
 def on_this_day(yearsAgo: int,
     sortType: SortType,
     sortIncreasing: bool) -> list[Song]:
-    # SELECT * FROM ranking WHERE week = (SELECT MAX(week) FROM ranking WHERE week < date('now', '-'||?||' year'));
-    raise NotImplementedError()
+    #
+    query = """
+        SELECT DISTINCT song_sort.*, artist.name FROM song_sort
+        JOIN ranking ON song_sort.song_id = ranking.song_id
+        JOIN artist ON song_sort.artist_id = artist.artist_id
+        WHERE week = (SELECT MAX(week) FROM ranking WHERE week < date('now', '-'||:years||' year'))
+        """
+    params = {"years": yearsAgo}
+
+    sortQuery, metric_col = sortConstructor(sortType, sortIncreasing)
+    query += sortQuery
+
+    print(query)
+
+    cur.execute(query, params)
+
+    results = cur.fetchall()
+
+    songs = []
+
+    id_col = song_sort_columns.index("song_id")
+    title_col = song_sort_columns.index("title")
+    artist_col = -1
+
+    for item in results:
+        songs.append(Song(
+            id = item[id_col],
+            artist = item[artist_col],
+            title = item[title_col],
+            metric = item[metric_col] if metric_col is not None else None,
+        ))
+
+    return songs
 
 
 def get_date_range() -> tuple[date, date]:
