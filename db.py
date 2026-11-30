@@ -228,3 +228,15 @@ def get_song_details(songId: int) -> DetailedSong:
         features = features,
         charts = charts,
     )
+
+def remove_from_playlist(sequence: int):
+
+    cur.execute("DELETE FROM playlist WHERE sequence = :seq;", {"seq": sequence})
+    
+    # Close the gap: everything after the deleted song moves up one spot
+    cur.execute("""
+        UPDATE playlist SET sequence = sequence - 1
+        WHERE sequence > :seq;
+        """, {"seq": sequence})
+    
+    con.commit()
