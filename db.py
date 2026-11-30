@@ -64,7 +64,7 @@ def filter_search(
     }
 
     if top:
-        query += " AND ranking.rank > :rank"
+        query += " AND song_sort.top_charted_pos >= :rank"
     if startDate and endDate:
         query += " AND ranking.week BETWEEN :start AND :end"
     elif startDate:
@@ -232,13 +232,13 @@ def get_song_details(songId: int) -> DetailedSong:
 def remove_from_playlist(sequence: int):
 
     cur.execute("DELETE FROM playlist WHERE sequence = :seq;", {"seq": sequence})
-    
+
     # Close the gap: everything after the deleted song moves up one spot
     cur.execute("""
         UPDATE playlist SET sequence = sequence - 1
         WHERE sequence > :seq;
         """, {"seq": sequence})
-    
+
     con.commit()
 
 def move_up_in_playlist(sequence: int):
@@ -249,10 +249,10 @@ def move_up_in_playlist(sequence: int):
         SELECT COUNT(*) FROM playlist
         WHERE sequence IN (:seq, :seq - 1);
         """, {"seq": sequence})
-    
+
     if cur.fetchone()[0] != 2:
         return
-    
+
     # Swap positions: this song takes sequence-1, the song above takes sequence
     cur.execute("""
         UPDATE playlist
@@ -263,6 +263,6 @@ def move_up_in_playlist(sequence: int):
 
 
 def move_down_in_playlist(sequence: int):
-    
+
     # Moving song #3 down is the same as moving song #4 up
     move_up_in_playlist(sequence + 1)

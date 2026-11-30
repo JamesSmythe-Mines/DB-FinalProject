@@ -17,11 +17,12 @@ Todos:
 - [X] Increasing/decreasing doesn't seem to work
 - [ ] Impliment front-end date bounding for the selectors
 - [X] Add a 'submit' button instead of re-running search on any changes
-- [ ] 'top' feature is broken, possible inverted?
+- [X] 'top' feature is broken, possible inverted?
 
 Stretch goals:
 - [ ] 'featured' column in left-hand window
 - [ ] Can we stretch table views to fill space?
+- [ ] Highlight rankings in middle panel that match filters
 
 
 ## By Wednesday
