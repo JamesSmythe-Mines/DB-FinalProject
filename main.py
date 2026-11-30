@@ -184,6 +184,9 @@ class MainWindow(QMainWindow):
     @Slot(int)
     def song_selected(self, song_id: int):
         self.current_selection = db.get_song_details(song_id)
+        self.ui.label_title_main.setEnabled(True)
+        self.ui.label_artist_main.setEnabled(True)
+        self.ui.add_to_playlist.setEnabled(True)
         self.ui.label_title_main.setText("Title: " + self.current_selection.title)
         self.ui.label_artist_main.setText("By: " + self.current_selection.artist + ", Feat: " + ", ".join(self.current_selection.features))
         self.rm.set_data(self.current_selection.charts)

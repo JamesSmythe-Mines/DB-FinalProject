@@ -32,7 +32,7 @@
          <enum>QTabWidget::TabPosition::North</enum>
         </property>
         <property name="currentIndex">
-         <number>1</number>
+         <number>0</number>
         </property>
         <widget class="QWidget" name="tab_search">
          <property name="sizePolicy">
@@ -46,46 +46,151 @@
          </attribute>
          <layout class="QVBoxLayout" name="verticalLayout_5">
           <item>
-           <widget class="QLabel" name="label_search">
-            <property name="text">
+           <widget class="QGroupBox" name="verticalGroupBox">
+            <property name="title">
              <string>Search</string>
             </property>
+            <layout class="QVBoxLayout" name="verticalLayout">
+             <property name="topMargin">
+              <number>5</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="horiz_title">
+               <item>
+                <widget class="QLabel" name="label_title">
+                 <property name="text">
+                  <string>Song Title</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="text_title"/>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="horiz_artist">
+               <item>
+                <widget class="QLabel" name="label_artist">
+                 <property name="text">
+                  <string>Artists</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="text_artist"/>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="check_artist_feat">
+                 <property name="text">
+                  <string>Features</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
            </widget>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="horiz_artist">
-            <item>
-             <widget class="QLabel" name="label_artist">
-              <property name="text">
-               <string>Artists</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLineEdit" name="text_artist"/>
-            </item>
-            <item>
-             <widget class="QCheckBox" name="check_artist_feat">
-              <property name="text">
-               <string>Features</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horiz_title">
-            <item>
-             <widget class="QLabel" name="label_title">
-              <property name="text">
-               <string>Song Title</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLineEdit" name="text_title"/>
-            </item>
-           </layout>
+           <widget class="QGroupBox" name="group_filter">
+            <property name="title">
+             <string>Filter</string>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_2">
+             <item>
+              <widget class="QDateEdit" name="date_filter_start">
+               <property name="displayFormat">
+                <string>M/d/yyyy</string>
+               </property>
+               <property name="date">
+                <date>
+                 <year>1959</year>
+                 <month>1</month>
+                 <day>1</day>
+                </date>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_filter_range">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string> - </string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateEdit" name="date_filter_end">
+               <property name="displayFormat">
+                <string>M/d/yyyy</string>
+               </property>
+               <property name="date">
+                <date>
+                 <year>2026</year>
+                 <month>1</month>
+                 <day>1</day>
+                </date>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="text">
+                <string>Top:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="select_filter_top">
+               <property name="currentIndex">
+                <number>5</number>
+               </property>
+               <item>
+                <property name="text">
+                 <string>1</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>5</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>10</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>25</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>50</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>100</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+            </layout>
+           </widget>
           </item>
          </layout>
         </widget>
@@ -206,97 +311,6 @@
           </item>
          </layout>
         </widget>
-       </widget>
-      </item>
-      <item>
-       <widget class="QGroupBox" name="group_filter">
-        <property name="title">
-         <string>Filter</string>
-        </property>
-        <layout class="QHBoxLayout" name="horizontalLayout_2">
-         <item>
-          <widget class="QDateEdit" name="date_filter_start">
-           <property name="displayFormat">
-            <string>M/d/yyyy</string>
-           </property>
-           <property name="date">
-            <date>
-             <year>1959</year>
-             <month>1</month>
-             <day>1</day>
-            </date>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QLabel" name="label_filter_range">
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <property name="text">
-            <string> - </string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QDateEdit" name="date_filter_end">
-           <property name="displayFormat">
-            <string>M/d/yyyy</string>
-           </property>
-           <property name="date">
-            <date>
-             <year>2026</year>
-             <month>1</month>
-             <day>1</day>
-            </date>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QLabel" name="label">
-           <property name="text">
-            <string>Top:</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QComboBox" name="select_filter_top">
-           <item>
-            <property name="text">
-             <string>1</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>5</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>10</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>25</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>50</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>100</string>
-            </property>
-           </item>
-          </widget>
-         </item>
-        </layout>
        </widget>
       </item>
       <item>
@@ -422,6 +436,9 @@
        <layout class="QHBoxLayout" name="horiz_main_title">
         <item>
          <widget class="QLabel" name="label_title_main">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
           <property name="text">
            <string>Title: SONG_TITLE</string>
           </property>
@@ -442,6 +459,9 @@
         </item>
         <item>
          <widget class="QPushButton" name="add_to_playlist">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
           <property name="text">
            <string>Add to playlist</string>
           </property>
@@ -453,6 +473,9 @@
        <layout class="QHBoxLayout" name="horiz_main_artist">
         <item>
          <widget class="QLabel" name="label_artist_main">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
             <horstretch>0</horstretch>
@@ -494,7 +517,48 @@
     <item>
      <layout class="QVBoxLayout" name="playlist_panel">
       <item>
-       <widget class="QTableView" name="playlist_table"/>
+       <layout class="QHBoxLayout" name="horizontalLayout_4">
+        <item>
+         <widget class="QPushButton" name="pushButton">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Delete</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_3">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Move Up</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_2">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Move Down</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QTableView" name="playlist_table">
+        <property name="selectionMode">
+         <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+        </property>
+        <property name="selectionBehavior">
+         <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+        </property>
+       </widget>
       </item>
      </layout>
     </item>
