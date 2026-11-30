@@ -1,10 +1,10 @@
 # TODO:
 ## By Mondey
 - [X] Interface library SQL (C)
-- [ ] Filter panel location (C)
+- [x] Filter panel location (C)
 - [X] Write the main filter query (J)
 - [X] Add SortType parameter to other filter functions (J)
-- [ ] More data cleaning (C)
+- [x] More data cleaning (C)
 - [X] Drop intermediate tables from data loading (J)
 - [\] Table Displays & Filters (J)
   - [ ] Playlist table
