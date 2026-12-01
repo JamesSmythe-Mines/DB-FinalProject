@@ -587,12 +587,24 @@
  </widget>
  <tabstops>
   <tabstop>sort_tabs</tabstop>
+  <tabstop>text_title</tabstop>
   <tabstop>text_artist</tabstop>
   <tabstop>check_artist_feat</tabstop>
-  <tabstop>text_title</tabstop>
+  <tabstop>date_filter_start</tabstop>
+  <tabstop>date_filter_end</tabstop>
+  <tabstop>select_filter_top</tabstop>
+  <tabstop>select_sort_mode</tabstop>
+  <tabstop>select_sort_order</tabstop>
+  <tabstop>submit_button</tabstop>
   <tabstop>filter_table</tabstop>
-  <tabstop>main_table</tabstop>
   <tabstop>add_to_playlist</tabstop>
+  <tabstop>main_table</tabstop>
+  <tabstop>playlist_table</tabstop>
+  <tabstop>playlist_delete_button</tabstop>
+  <tabstop>playlist_moveup_button</tabstop>
+  <tabstop>playlist_movedown_button</tabstop>
+  <tabstop>select_otd</tabstop>
+  <tabstop>select_nhit</tabstop>
  </tabstops>
  <resources/>
  <connections/>
