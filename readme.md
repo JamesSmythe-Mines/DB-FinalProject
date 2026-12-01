@@ -1,39 +1,14 @@
-# TODO:
-## By Mondey
-- [X] Interface library SQL (C)
-- [x] Filter panel location (C)
-- [X] Write the main filter query (J)
-- [X] Add SortType parameter to other filter functions (J)
-- [x] More data cleaning (C)
-- [X] Drop intermediate tables from data loading (J)
-- [X] Table Displays & Filters (J)
-  - [X] Playlist table
-  - [X] Metric column
-  - [X] NHW
-  - [X] OTD
-- [X] Sort Queries (J)
-
-Todos:
-- [X] Increasing/decreasing doesn't seem to work
-- [X] Add a 'submit' button instead of re-running search on any changes
-- [X] 'top' feature is broken, possible inverted?
-
-Stretch goals:
-- [X] Can we stretch table views to fill space?
+# Future Work
 - [ ] 'featured' column in left-hand window
-  - Might be too slow to do such a complicated join
+  - Might be too slow to do such a complicated join?
 - [ ] Highlight rankings in middle panel that match filters
 - [ ] Impliment front-end date bounding for the selectors
-
-
-## By Wednesday
-- [ ] Write-up (B)
-- [X] Rest of the filter queries (J)
+- [ ] Add details about search metrics to center panel
 
 # Dataset Source
 https://raw.githubusercontent.com/utdata/rwd-billboard-data/refs/heads/main/data-out/hot100_assignment.csv
 
-# Proposal
+# Initial Proposal
 ## Data
 We have selected a dataset that collects Top 100 Billboard charts from 2026 all the way back to 1958. It contains over 300,000 rows, which meets the requirements for a Large dataset. Each row of the dataset has a unique date and ranking pair, meaning that any songs that charted multiple times are duplicated throughout the dataset, meaning there is a great deal of cleaning/decomposition for us to do in our Data Loading outcome.
 ## Application
@@ -42,4 +17,5 @@ Our application will be a music discovery and playlist building application. It 
 
 # Software
 Language: Python
+
 UI toolkit: pyside6 + pyside6-designer
