@@ -64,7 +64,7 @@ def filter_search(
     }
 
     if top:
-        query += " AND song_sort.top_charted_pos >= :rank"
+        query += " AND song_sort.top_charted_pos <= :rank"
     if startDate and endDate:
         query += " AND ranking.week BETWEEN :start AND :end"
     elif startDate:

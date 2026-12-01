@@ -361,7 +361,7 @@ DROP TABLE protected;
 DROP TABLE pieces;
 DROP TABLE performer;
 
-DROP VIEW IF EXISTS song_sort;
+DROP TABLE IF EXISTS song_sort;
 
 CREATE TABLE song_sort AS
 -- Referenced https://stackoverflow.com/a/36927721
