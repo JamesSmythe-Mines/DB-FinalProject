@@ -52,8 +52,8 @@ def filter_search(
     SELECT DISTINCT song_sort.*, artist.name FROM song_sort
     JOIN ranking ON song_sort.song_id = ranking.song_id
     JOIN artist ON song_sort.artist_id = artist.artist_id
-    JOIN features ON song_sort.song_id = features.song_id
-    JOIN artist fa ON features.artist_id = fa.artist_id
+    LEFT JOIN features ON song_sort.song_id = features.song_id
+    LEFT JOIN artist fa ON features.artist_id = fa.artist_id
     WHERE TRUE"""
     params = {
         "rank": top,
@@ -71,22 +71,22 @@ def filter_search(
         query += " AND ranking.week > :start"
     elif endDate:
         query += " AND ranking.week < :end"
-    elif artist:
+    if artist:
         if features:
             query += " AND (LOWER(artist.name) LIKE LOWER('%' || :artist || '%') OR LOWER(fa.name) LIKE LOWER('%' || :artist || '%'))"
         else:
             query += " AND LOWER(artist.name) LIKE LOWER('%' || :artist || '%')"
-    elif title:
+    if title:
         query += " AND LOWER(song_sort.title) LIKE LOWER('%' || :title || '%')"
 
     sortQuery, metric_col = sortConstructor(sortType, sortIncreasing)
     query += sortQuery
 
     # TODO Set a real limit, this is just for testing
-    query += " LIMIT 1000"
+    # query += " LIMIT 5000"
 
     print(query)
-    # print(params)
+    print(params)
 
     cur.execute(query, params)
 
